@@ -12,6 +12,7 @@ let defaults;
 let settings;
 let state;
 
+const sign = (n) => (n > 0 ? ' pos' : n < 0 ? ' neg' : '');
 const fmtMonths = (m) => (m === 0 ? '—' : Number.isInteger(m) ? `${m} mo` : `${Math.round(m * 30.5)} days`);
 
 function persist() {
@@ -20,7 +21,7 @@ function persist() {
 
 function partText(card, p) {
   const reward = card.program === 'cash' ? `${money.format(p.points / 100)} cash back` : `${num.format(p.points)} pts`;
-  const spend = p.spend > 0 ? `${money.format(p.spend)} in ${fmtMonths(p.months)}` : '';
+  const spend = p.spend > 0 ? `${money.format(p.spend)} in ${fmtMonths(p.months).replace(' ', ' ')}` : '';
   const inlineNote = p.note && (p.spend === 0 || p.conditional) ? p.note : '';
   return [p.points > 0 ? reward : '', spend, inlineNote].filter(Boolean).join(' · ');
 }
@@ -55,7 +56,7 @@ function rowHtml({ card, calc }) {
   return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card)}</td>` +
     `<td class="num">${money.format(calc.totalSpend)}</td><td class="num">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +
     `<td class="num">${fee}</td><td class="num">${money.format(calc.rewardValue)}</td>` +
-    `<td class="num">${money.format(calc.netValue)}</td><td class="num">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
+    `<td class="num${sign(calc.netValue)}">${money.format(calc.netValue)}</td><td class="num${sign(calc.pct)}">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
 }
 
 function render() {
