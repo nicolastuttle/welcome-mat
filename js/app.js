@@ -36,14 +36,8 @@ function offerCell(card) {
 }
 
 function cardCell(card) {
-  const seen = new Set();
-  const network = card.network.toLowerCase();
-  const sub = [card.bank, card.network, card.tier].filter((t) => {
-    const k = t?.toLowerCase();
-    if (!k || seen.has(k) || (t === card.tier && k === 'amex' && network.includes('american express'))) return false;
-    seen.add(k);
-    return true;
-  }).join(' · ');
+  // Bank and network repeat for Amex-issued cards; show each name once.
+  const sub = [...new Set([card.bank, card.network, card.tier].filter(Boolean))].join(' · ');
   const perks = card.perks ? `<div class="muted clamp" title="${esc(card.perks)}">${esc(card.perks)}</div>` : '';
   const extra = [card.unverified ? 'unverified' : '', card.expires ? `ends ${card.expires}` : ''].filter(Boolean);
   return `<a href="${esc(card.url)}">${esc(card.name)}</a><div class="muted">${esc(sub)}</div>${perks}` +
