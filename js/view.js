@@ -6,7 +6,9 @@ const LIST_FILTERS = [
   ['network', 'networks', 'network'],
 ];
 
-export const MONTHS_TOLERANCE = 0.7;
+import { MONTHS_TOLERANCE } from './calc.js';
+
+export { MONTHS_TOLERANCE };
 
 const inList = (list, v) => list.length === 0 || list.includes(v);
 

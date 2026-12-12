@@ -122,3 +122,57 @@ test('second-year fee toggle off: anniversary parts counted without the second f
   assert.equal(r.fees, 139);
   assert.equal(r.points, computeOffer(td(), cpp, { includeAnniversary: true }).points);
 });
+
+const bmo = (over = {}) => ({
+  program: 'aeroplan',
+  annualFee: 150,
+  firstYearFree: true,
+  secondYearFree: false,
+  offer: [
+    { points: 10000, spend: 5000, months: 3.6 },
+    { points: 10000, spend: 10000, months: 6, cumulative: true },
+    { points: 20000, spend: 20000, months: 12, cumulative: true, anniversary: true },
+  ],
+  ...over,
+});
+const on = { includeAnniversary: true };
+
+test('max spend counts only the tiers that fit, and drops the second-year fee', () => {
+  const r = computeOffer(bmo(), cpp, { ...on, maxSpend: 12000 });
+  assert.equal(r.points, 20000);
+  assert.equal(r.totalSpend, 10000);
+  assert.equal(r.months, 6);
+  assert.equal(r.fees, 0);
+  assert.equal(r.anniversaryCounted, false);
+  assert.equal(r.parts.length, 2);
+});
+
+test('max months counts only the tiers that fit, within tolerance', () => {
+  const r = computeOffer(bmo(), cpp, { ...on, maxMonths: 3 });
+  assert.equal(r.points, 10000);
+  assert.equal(r.totalSpend, 5000);
+});
+
+test('no spend tier fits: whole offer counted, so the filter rejects it', () => {
+  const card = td();
+  const r = computeOffer(card, cpp, { ...on, maxSpend: 2000 });
+  assert.equal(r.totalSpend, 12000);
+  assert.equal(r.parts.length, 3);
+});
+
+test('non-cumulative tiers add toward max spend; zero-spend late tiers respect months', () => {
+  const card = bmo({
+    offer: [
+      { points: 60000, spend: 7500, months: 3 },
+      { points: 25000, spend: 2500, months: 13, anniversary: true },
+    ],
+  });
+  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 9000 }).points, 60000);
+  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 10000 }).points, 85000);
+  const plat = bmo({ offer: [{ points: 100000, spend: 10000, months: 3 }, { points: 50000, spend: 0, months: 17, anniversary: true }] });
+  assert.equal(computeOffer(plat, cpp, { ...on, maxMonths: 6 }).points, 100000);
+});
+
+test('no limits leave the offer unchanged', () => {
+  assert.deepEqual(computeOffer(td(), cpp, on), computeOffer(td(), cpp, { ...on, maxSpend: null, maxMonths: null }));
+});

@@ -26,9 +26,9 @@ function partText(card, p) {
   return [p.points > 0 ? reward : '', spend, inlineNote].filter(Boolean).join(' · ');
 }
 
-function offerCell(card) {
+function offerCell(card, calc) {
   return card.offer.map((p) => {
-    const off = p.conditional || (p.anniversary && !settings.includeAnniversary);
+    const off = !calc.parts.includes(p);
     const mark = p.anniversary ? ' <span class="tag anniv" title="Requires keeping the card past its first anniversary; the second-year fee applies">anniversary</span>' : '';
     const title = p.note && p.spend > 0 && !p.conditional ? ` title="${esc(p.note)}"` : '';
     return `<div class="offer-line${off ? ' off' : ''}"${title}>${esc(partText(card, p))}${mark}</div>`;
@@ -46,7 +46,7 @@ function cardCell(card) {
 
 // Only needed when a second year's fee can be involved.
 function feeBreakdown(card, calc) {
-  if (!card.annualFee || !settings.includeAnniversary || !settings.includeSecondYearFee || !calc.hasAnniversary) return '';
+  if (!card.annualFee || !settings.includeSecondYearFee || !calc.anniversaryCounted) return '';
   const amount = money.format(card.annualFee);
   return `<div class="muted">yr 1 ${card.firstYearFree ? 'waived' : amount}</div>` +
     `<div class="muted">yr 2 ${card.secondYearFree ? 'waived' : amount}</div>`;
@@ -55,7 +55,7 @@ function feeBreakdown(card, calc) {
 function rowHtml({ card, calc }) {
   const fee = `${money.format(calc.fees)}${feeBreakdown(card, calc)}`;
   const programName = valuations.programs[card.program]?.name ?? card.program;
-  return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card)}</td>` +
+  return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card, calc)}</td>` +
     `<td class="num">${money.format(calc.totalSpend)}</td><td class="num">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +
     `<td class="num">${fee}</td><td class="num">${money.format(calc.rewardValue)}</td>` +
     `<td class="num${sign(calc.netValue)}">${money.format(calc.netValue)}</td><td class="num${sign(calc.pct)}">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
@@ -64,7 +64,7 @@ function rowHtml({ card, calc }) {
 function render() {
   state = parseHash(location.hash);
   const { filters, sort, dir, top } = state;
-  const all = cards.map((card) => ({ card, calc: computeOffer(card, settings.cpp, settings) }));
+  const all = cards.map((card) => ({ card, calc: computeOffer(card, settings.cpp, { ...settings, ...filters }) }));
   const matched = sortRows(filterRows(all, filters), sort, dir);
   const rows = limitRows(matched, top);
 
