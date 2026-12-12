@@ -1,0 +1,71 @@
+{
+  "source": "Prince of Travel",
+  "sourceUrl": "https://princeoftravel.com/points-valuations",
+  "asOf": "2026-12",
+  "programs": {
+    "aeroplan": {
+      "name": "Aeroplan",
+      "cpp": 2
+    },
+    "amex-mr": {
+      "name": "American Express Membership Rewards",
+      "cpp": 2.2
+    },
+    "marriott-bonvoy": {
+      "name": "Marriott Bonvoy",
+      "cpp": 0.8
+    },
+    "scene-plus": {
+      "name": "Scene+",
+      "cpp": 1
+    },
+    "td-rewards": {
+      "name": "TD Rewards",
+      "cpp": 0.5
+    },
+    "rbc-avion": {
+      "name": "RBC Avion Rewards",
+      "cpp": 2
+    },
+    "bmo-rewards": {
+      "name": "BMO Rewards",
+      "cpp": 0.7
+    },
+    "cibc-aventura": {
+      "name": "CIBC Aventura",
+      "cpp": 1
+    },
+    "nbc-a-la-carte": {
+      "name": "National Bank À la carte Rewards",
+      "cpp": 1
+    },
+    "westjet": {
+      "name": "WestJet Rewards",
+      "cpp": 1
+    },
+    "cash": {
+      "name": "Cash back",
+      "cpp": 1
+    },
+    "viporter": {
+      "name": "VIPorter",
+      "cpp": 1.5
+    },
+    "british-airways-club": {
+      "name": "British Airways Avios",
+      "cpp": 2
+    },
+    "hilton-honors": {
+      "name": "Hilton Honors",
+      "cpp": 0.7
+    },
+    "blue-rewards": {
+      "name": "Blue Rewards (formerly AIR MILES)",
+      "cpp": 0.7
+    },
+    "more-rewards": {
+      "name": "More Rewards",
+      "cpp": 0.43
+    }
+  }
+}

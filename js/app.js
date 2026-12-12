@@ -1,0 +1,209 @@
+import { computeOffer } from './calc.js';
+import { filterRows, sortRows, parseHash, toHash, loadSettings, saveSettings } from './view.js';
+
+const $ = (id) => document.getElementById(id);
+const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+const num = new Intl.NumberFormat('en-CA');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+let cards = [];
+let valuations;
+let defaults;
+let settings;
+let state;
+
+const fmtMonths = (m) => (m === 0 ? '—' : Number.isInteger(m) ? `${m} mo` : `${Math.round(m * 30.5)} days`);
+
+function persist() {
+  try { saveSettings(localStorage, settings, defaults); } catch { /* storage unavailable */ }
+}
+
+function partText(card, p) {
+  const reward = card.program === 'cash' ? `${money.format(p.points / 100)} cash back` : `${num.format(p.points)} pts`;
+  const spend = p.spend > 0 ? `${money.format(p.spend)} in ${fmtMonths(p.months)}` : '';
+  const inlineNote = p.note && (p.spend === 0 || p.conditional) ? p.note : '';
+  return [p.points > 0 ? reward : '', spend, inlineNote].filter(Boolean).join(' · ');
+}
+
+function offerCell(card) {
+  return card.offer.map((p) => {
+    const off = p.conditional || (p.anniversary && !settings.includeAnniversary);
+    const mark = p.anniversary ? ' <span class="tag">12 mo</span>' : '';
+    const title = p.note && p.spend > 0 && !p.conditional ? ` title="${esc(p.note)}"` : '';
+    return `<div class="offer-line${off ? ' off' : ''}"${title}>${esc(partText(card, p))}${mark}</div>`;
+  }).join('');
+}
+
+function cardCell(card) {
+  const seen = new Set();
+  const network = card.network.toLowerCase();
+  const sub = [card.bank, card.network, card.tier].filter((t) => {
+    const k = t?.toLowerCase();
+    if (!k || seen.has(k) || (t === card.tier && k === 'amex' && network.includes('american express'))) return false;
+    seen.add(k);
+    return true;
+  }).join(' · ');
+  const perks = card.perks ? `<div class="muted clamp" title="${esc(card.perks)}">${esc(card.perks)}</div>` : '';
+  const extra = [card.unverified ? 'unverified' : '', card.expires ? `ends ${card.expires}` : ''].filter(Boolean);
+  return `<a href="${esc(card.url)}">${esc(card.name)}</a><div class="muted">${esc(sub)}</div>${perks}` +
+    extra.map((t) => `<div class="muted">${esc(t)}</div>`).join('');
+}
+
+function rowHtml({ card, calc }) {
+  const fee = `${money.format(card.annualFee)}${card.firstYearFree ? ' (FYF)' : ''}`;
+  const programName = valuations.programs[card.program]?.name ?? card.program;
+  return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card)}</td>` +
+    `<td class="num">${money.format(calc.totalSpend)}</td><td class="num">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +
+    `<td class="num">${fee}</td><td class="num">${money.format(calc.rewardValue)}</td>` +
+    `<td class="num">${money.format(calc.netValue)}</td><td class="num">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
+}
+
+function render() {
+  state = parseHash(location.hash);
+  const { filters, sort, dir } = state;
+  const all = cards.map((card) => ({ card, calc: computeOffer(card, settings.cpp, settings) }));
+  const rows = sortRows(filterRows(all, filters), sort, dir);
+
+  $('f-spend').value = filters.maxSpend ?? '';
+  $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
+  $('f-anniv').checked = settings.includeAnniversary;
+  for (const [id, key] of [['f-program', 'programs'], ['f-bank', 'banks'], ['f-network', 'networks']]) {
+    const el = $(id);
+    for (const box of el.querySelectorAll('input')) box.checked = filters[key].includes(box.value);
+    const n = filters[key].length;
+    el.querySelector('summary').textContent = el.dataset.label + (n ? ` (${n})` : '');
+  }
+  for (const b of document.querySelectorAll('th button')) {
+    const th = b.closest('th');
+    const active = b.dataset.sort === sort;
+    if (active) th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
+    b.textContent = b.dataset.label + (active ? (dir === 'asc' ? ' \u25B2' : ' \u25BC') : '');
+  }
+  $('count').textContent = `${rows.length} of ${cards.length} cards`;
+  $('rows').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<tr><td colspan="9" class="empty">No cards match these filters.</td></tr>';
+}
+
+function setState(next) {
+  const hash = toHash(next);
+  if (hash !== location.hash.slice(1)) {
+    history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+  }
+  render();
+}
+
+function readFilters() {
+  const checked = (id) => [...$(id).querySelectorAll('input:checked')].map((b) => b.value);
+  const spend = Number($('f-spend').value);
+  const months = Number($('f-months').value);
+  return {
+    maxSpend: spend > 0 ? spend : null,
+    maxMonths: months > 0 ? months : null,
+    programs: checked('f-program'),
+    banks: checked('f-bank'),
+    networks: checked('f-network'),
+  };
+}
+
+function buildMulti(id, label, options) {
+  const el = $(id);
+  el.dataset.label = label;
+  el.querySelector('.options').innerHTML = options.map(([value, text]) =>
+    `<label><input type="checkbox" value="${esc(value)}"> ${esc(text)}</label>`).join('');
+}
+
+function buildValuations() {
+  $('val-rows').innerHTML = Object.entries(valuations.programs).map(([id, p]) =>
+    `<label class="val-row"><span>${esc(p.name)}</span>` +
+    `<input type="number" min="0" step="0.1" data-program="${esc(id)}" placeholder="${p.cpp}"></label>`).join('');
+  syncValuationInputs();
+}
+
+function syncValuationInputs() {
+  for (const input of $('val-rows').querySelectorAll('input')) {
+    const id = input.dataset.program;
+    input.value = settings.cpp[id] === defaults[id] ? '' : settings.cpp[id];
+  }
+}
+
+function bind() {
+  const onFilter = () => setState({ ...state, filters: readFilters() });
+  $('filters').addEventListener('input', onFilter);
+  $('f-anniv').addEventListener('change', (e) => {
+    settings.includeAnniversary = e.target.checked;
+    persist();
+    render();
+  });
+  $('reset').addEventListener('click', (e) => {
+    e.preventDefault();
+    setState({ filters: parseHash('').filters, sort: 'net', dir: 'desc' });
+  });
+  for (const b of document.querySelectorAll('th button')) {
+    b.dataset.label = b.textContent;
+    b.addEventListener('click', () => {
+      const key = b.dataset.sort;
+      const dir = state.sort === key && state.dir === 'desc' ? 'asc' : 'desc';
+      setState({ ...state, sort: key, dir });
+    });
+  }
+  $('open-val').addEventListener('click', () => $('val-dialog').showModal());
+  $('val-rows').addEventListener('input', (e) => {
+    const id = e.target.dataset.program;
+    const v = e.target.value === '' ? NaN : Number(e.target.value);
+    settings.cpp[id] = Number.isFinite(v) && v >= 0 ? v : defaults[id];
+    persist();
+    render();
+  });
+  $('val-reset').addEventListener('click', () => {
+    settings.cpp = { ...defaults };
+    persist();
+    syncValuationInputs();
+    render();
+  });
+  window.addEventListener('hashchange', render);
+
+  const menus = [...document.querySelectorAll('details.multi')];
+  for (const d of menus) {
+    d.addEventListener('toggle', () => {
+      if (d.open) for (const o of menus) if (o !== d) o.open = false;
+    });
+  }
+  document.addEventListener('click', (e) => {
+    for (const d of menus) if (d.open && !d.contains(e.target)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of menus) {
+      if (!d.open) continue;
+      d.open = false;
+      if (d.contains(document.activeElement)) d.querySelector('summary').focus();
+    }
+  });
+}
+
+function footer() {
+  const checked = cards.map((c) => c.lastChecked).filter(Boolean).sort().pop();
+  $('foot-dates').innerHTML = `Offers last checked ${esc(checked)}. Default valuations: ` +
+    `<a href="${esc(valuations.sourceUrl)}">${esc(valuations.source)}</a>, ${esc(valuations.asOf)}.`;
+}
+
+async function init() {
+  const [c, v] = await Promise.all([fetch('data/cards.json'), fetch('data/valuations.json')]);
+  cards = await c.json();
+  valuations = await v.json();
+  defaults = Object.fromEntries(Object.entries(valuations.programs).map(([id, p]) => [id, p.cpp]));
+  settings = loadSettings(localStorage, defaults);
+
+  const names = (key) => [...new Set(cards.map((card) => card[key]))].sort();
+  buildMulti('f-program', 'Program', Object.entries(valuations.programs).map(([id, p]) => [id, p.name]));
+  buildMulti('f-bank', 'Bank', names('bank').map((b) => [b, b]));
+  buildMulti('f-network', 'Network', names('network').map((n) => [n, n]));
+  buildValuations();
+  footer();
+  bind();
+  render();
+}
+
+init().catch((err) => {
+  $('count').textContent = `Could not load data: ${err.message}`;
+});

@@ -1,0 +1,1697 @@
+[
+  {
+    "id": "amex-aeroplan-business-reserve",
+    "bank": "American Express",
+    "name": "American Express Aeroplan Business Reserve Card",
+    "network": "American Express",
+    "tier": "Amex Business",
+    "program": "aeroplan",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 65000,
+        "spend": 10500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 25000,
+        "spend": 3500,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rises to $799 for fees charged on or after 2027-01-12 Fee rises to $799 in January 2027.",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/aeroplan-business-reserve-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-aeroplan",
+    "bank": "American Express",
+    "name": "American Express Aeroplan Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "aeroplan",
+    "annualFee": 120,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 35000,
+        "spend": 7500,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 1000,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rises to $150 for fees charged on or after 2027-01-12 Fee rises to $150 in January 2027.",
+    "url": "https://www.americanexpress.com/en-ca/charge-cards/aeroplan-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-aeroplan-reserve",
+    "bank": "American Express",
+    "name": "American Express Aeroplan Reserve Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "aeroplan",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 60000,
+        "spend": 7500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 25000,
+        "spend": 2500,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rises to $799 for fees charged on or after 2027-01-12 Fee rises to $799 in January 2027.",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/aeroplan-reserve/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-business-gold-rewards",
+    "bank": "American Express",
+    "name": "American Express Business Gold Rewards Card",
+    "network": "American Express",
+    "tier": "Amex Business Charge",
+    "program": "amex-mr",
+    "annualFee": 199,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 50000,
+        "spend": 7500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 20000,
+        "spend": 30000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/charge-cards/small-business-gold-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-cobalt",
+    "bank": "American Express",
+    "name": "American Express Cobalt Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "amex-mr",
+    "annualFee": 191.88,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 15000,
+        "spend": 9000,
+        "months": 12,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "1,250 pts each monthly billing period with $750 spend, up to 12 months; fee is $15.99/month"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/cobalt-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-gold-rewards",
+    "bank": "American Express",
+    "name": "American Express Gold Rewards Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "amex-mr",
+    "annualFee": 250,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 60000,
+        "spend": 12000,
+        "months": 12,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "5,000 pts each monthly billing period with $1,000 spend, up to 12 months"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/gold-rewards-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-green",
+    "bank": "American Express",
+    "name": "American Express Green Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "amex-mr",
+    "annualFee": 0,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 1000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/green-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-business-platinum",
+    "bank": "American Express",
+    "name": "Business Platinum Card from American Express",
+    "network": "American Express",
+    "tier": "Amex Business Charge",
+    "program": "amex-mr",
+    "annualFee": 799,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 80000,
+        "spend": 15000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 40000,
+        "spend": 0,
+        "months": 17,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "one purchase between months 15 and 17"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/charge-cards/small-business-platinum-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-hilton-honors",
+    "bank": "American Express",
+    "name": "Hilton Honors American Express Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "hilton-honors",
+    "annualFee": 150,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 60000,
+        "spend": 3000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 500,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Hilton Free Night Reward with first bonus",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/hilton-honors-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-01-11"
+  },
+  {
+    "id": "amex-marriott-bonvoy",
+    "bank": "American Express",
+    "name": "Marriott Bonvoy American Express Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "marriott-bonvoy",
+    "annualFee": 120,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 60000,
+        "spend": 3000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 500,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rises to $150 from 2027-02-09 Fee rises to $150 in February 2027.",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/marriott-bonvoy-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-marriott-bonvoy-business",
+    "bank": "American Express",
+    "name": "Marriott Bonvoy Business American Express Card",
+    "network": "American Express",
+    "tier": "Amex Business",
+    "program": "marriott-bonvoy",
+    "annualFee": 150,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 70000,
+        "spend": 5000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 1000,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "spend in month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/marriott-bonvoy-business-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-simplycash",
+    "bank": "American Express",
+    "name": "SimplyCash Card from American Express",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "cash",
+    "annualFee": 0,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 2000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/simply-cash/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-simplycash-preferred",
+    "bank": "American Express",
+    "name": "SimplyCash Preferred Card from American Express",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "cash",
+    "annualFee": 119.88,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 20000,
+        "spend": 2000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 5000,
+        "spend": 0,
+        "months": 13,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "month 13"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/credit-cards/simply-cash-preferred/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "amex-platinum",
+    "bank": "American Express",
+    "name": "The Platinum Card",
+    "network": "American Express",
+    "tier": "Amex Charge",
+    "program": "amex-mr",
+    "annualFee": 799,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 70000,
+        "spend": 10000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 30000,
+        "spend": 0,
+        "months": 17,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "one purchase between months 15 and 17"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.americanexpress.com/en-ca/charge-cards/the-platinum-card/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aeroplan-visa-business",
+    "bank": "CIBC",
+    "name": "CIBC Aeroplan Visa Business Card",
+    "network": "Visa",
+    "tier": "Visa Business",
+    "program": "aeroplan",
+    "annualFee": 180,
+    "firstYearFree": true,
+    "secondYearFree": true,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 25000,
+        "spend": 7500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 3 monthly statement periods"
+      },
+      {
+        "points": 40000,
+        "spend": 40000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "$40,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rebated first 2 years (primary + up to 3 additional cards); up to 4 Maple Leaf Lounge visits; free Skip+. Fee rises to $200 on Jan 12, 2027.",
+    "url": "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aeroplan-visa-business-plus",
+    "bank": "CIBC",
+    "name": "CIBC Aeroplan Visa Business Plus Card",
+    "network": "Visa",
+    "tier": "Visa Business",
+    "program": "aeroplan",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": true,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 25000,
+        "spend": 7500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 3 monthly statement periods"
+      },
+      {
+        "points": 40000,
+        "spend": 40000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "$40,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual fee rebated first 2 years (primary + up to 3 additional cards); up to 4 Maple Leaf Lounge visits; free Skip+.",
+    "url": "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business-plus.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aeroplan-visa",
+    "bank": "CIBC",
+    "name": "CIBC Aeroplan Visa Card",
+    "network": "Visa",
+    "tier": "Visa",
+    "program": "aeroplan",
+    "annualFee": 0,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 2500,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 2500,
+        "spend": 1500,
+        "months": 4,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 4 monthly statement periods"
+      },
+      {
+        "points": 5000,
+        "spend": 10000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "anniversary bonus; $10,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Free Skip+ membership",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aeroplan-visa-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aeroplan-visa-infinite",
+    "bank": "CIBC",
+    "name": "CIBC Aeroplan Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "aeroplan",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 15000,
+        "spend": 6000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 6 monthly statement periods"
+      },
+      {
+        "points": 25000,
+        "spend": 12000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "anniversary bonus; $12,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "First-year fee rebate also covers up to 3 authorized users; free Skip+ membership. Annual fee rises to $159 on Jan 12, 2027.",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aeroplan-visa-infinite-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aeroplan-visa-infinite-privilege",
+    "bank": "CIBC",
+    "name": "CIBC Aeroplan Visa Infinite Privilege Card",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "aeroplan",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 1000,
+        "months": 2,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 2 monthly statement periods"
+      },
+      {
+        "points": 40000,
+        "spend": 5000,
+        "months": 4,
+        "cumulative": true,
+        "anniversary": false,
+        "note": "first 4 monthly statement periods"
+      },
+      {
+        "points": 50000,
+        "spend": 25000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "anniversary bonus; $25,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Digital exclusive offer; free Skip+ membership. Annual fee rises to $699 on Jan 12, 2027.",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aeroplan-visa-infinite-privilege-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aventura-visa-infinite",
+    "bank": "CIBC",
+    "name": "CIBC Aventura Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "cibc-aventura",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 15000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 20000,
+        "spend": 3000,
+        "months": 4,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 4 monthly statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "First-year fee rebate also covers up to 3 authorized users; free Skip+ membership",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aventura-visa-infinite-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-aventura-visa-infinite-privilege",
+    "bank": "CIBC",
+    "name": "CIBC Aventura Visa Infinite Privilege Card",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "cibc-aventura",
+    "annualFee": 499,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 25000,
+        "spend": 3000,
+        "months": 4,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first 4 monthly statement periods"
+      },
+      {
+        "points": 25000,
+        "spend": 6000,
+        "months": 4,
+        "cumulative": true,
+        "anniversary": false,
+        "note": "first 4 monthly statement periods"
+      },
+      {
+        "points": 30000,
+        "spend": 25000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "anniversary bonus; $25,000 net purchases in first 12 statement periods"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Free Skip+ membership",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aventura-visa-infinite-privilege-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "cibc-dividend-visa-infinite",
+    "bank": "CIBC",
+    "name": "CIBC Dividend Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "cash",
+    "annualFee": 120,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 30000,
+        "spend": 3000,
+        "months": 4,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "10% cash back on first $3,000 in first 4 statements, maxed ($300)"
+      },
+      {
+        "points": 5000,
+        "spend": 0,
+        "months": 4,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$50 cash back for setting up a pre-authorized payment within first 4 statements",
+        "conditional": true
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "First-year fee rebate also covers up to 3 authorized users; free Skip+ membership",
+    "url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/dividend-visa-infinite-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-aeroplan-visa-business",
+    "bank": "TD",
+    "name": "TD Aeroplan Visa Business Card",
+    "network": "Visa",
+    "tier": "Visa Business",
+    "program": "aeroplan",
+    "annualFee": 149,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 30000,
+        "spend": 15000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$15,000 within 180 days"
+      },
+      {
+        "points": 20000,
+        "spend": 25000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": false,
+        "note": "$25,000 within first 365 days"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "NEXUS fee credit up to $100; first-year fee rebate for up to 2 additional cardholders",
+    "url": "https://www.td.com/ca/en/business-banking/small-business/credit-cards/aeroplan-visa-business-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-aeroplan-visa-infinite",
+    "bank": "TD",
+    "name": "TD Aeroplan Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "aeroplan",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 15000,
+        "spend": 3000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$3,000 within 90 days"
+      },
+      {
+        "points": 25000,
+        "spend": 12000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "$12,000 within 365 days; account must remain open 12 months"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "First checked bag free on Air Canada; NEXUS fee credit up to $100",
+    "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-aeroplan-visa-infinite-privilege",
+    "bank": "TD",
+    "name": "TD Aeroplan Visa Infinite Privilege Card",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "aeroplan",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 20000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 30000,
+        "spend": 12000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$12,000 within 180 days"
+      },
+      {
+        "points": 50000,
+        "spend": 24000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "$24,000 within 365 days; account must remain open 12 months"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Maple Leaf Lounge guest pass; NEXUS fee credit up to $100",
+    "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-privilege-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-aeroplan-visa-platinum",
+    "bank": "TD",
+    "name": "TD Aeroplan Visa Platinum Card",
+    "network": "Visa",
+    "tier": "Visa Platinum",
+    "program": "aeroplan",
+    "annualFee": 89,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 10000,
+        "spend": 1500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$1,500 within 90 days"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-platinum-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-cash-back-visa-infinite",
+    "bank": "TD",
+    "name": "TD Cash Back Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "cash",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 35000,
+        "spend": 3500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "10% cash back on up to $3,500 in bonus categories for 3 months, maxed ($350)"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Free Deluxe TD Auto Club membership",
+    "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/cash-back/cash-back-visa-infinite-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "td-first-class-travel-visa-infinite",
+    "bank": "TD",
+    "name": "TD First Class Travel Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "td-rewards",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 20000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 140000,
+        "spend": 7500,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$7,500 within 180 days"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Annual $100 Expedia For TD travel credit; birthday bonus up to 10,000 pts",
+    "url": "https://www.td.com/ca/en/personal-banking/products/credit-cards/travel-rewards/first-class-travel-visa-infinite-card",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "bmo-ascend-world-elite-mastercard",
+    "bank": "BMO",
+    "name": "BMO Ascend World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "bmo-rewards",
+    "annualFee": 150,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 45000,
+        "spend": 5000,
+        "months": 3.6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "110 days"
+      },
+      {
+        "points": 20000,
+        "spend": 10000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 35000,
+        "spend": 20000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "4 airport lounge passes; NEXUS rebate up to $200; Instacart benefit; 0% balance transfer for 12 months (2% fee)",
+    "url": "https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-ascend-world-elite-mastercard/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "bmo-blue-rewards-world-elite-mastercard",
+    "bank": "BMO",
+    "name": "BMO Blue Rewards World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "blue-rewards",
+    "annualFee": 150,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 45000,
+        "spend": 5000,
+        "months": 3.6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "110 days"
+      },
+      {
+        "points": 20000,
+        "spend": 10000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 35000,
+        "spend": 20000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.bmo.com/en-ca/main/personal/credit-cards/blue-rewards/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "bmo-cashback-world-elite-mastercard",
+    "bank": "BMO",
+    "name": "BMO CashBack World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "cash",
+    "annualFee": 139,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 37500,
+        "spend": 2500,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-cashback-world-elite-mastercard/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "bmo-eclipse-visa-infinite",
+    "bank": "BMO",
+    "name": "BMO eclipse Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "bmo-rewards",
+    "annualFee": 120,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 30000,
+        "spend": 4000,
+        "months": 3.6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "110 days"
+      },
+      {
+        "points": 20000,
+        "spend": 7000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 20000,
+        "spend": 12000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.bmo.com/main/personal/credit-cards/bmo-eclipse-visa-infinite/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "bmo-eclipse-visa-infinite-privilege",
+    "bank": "BMO",
+    "name": "BMO eclipse Visa Infinite Privilege Card",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "bmo-rewards",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 80000,
+        "spend": 10000,
+        "months": 3.6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "110 days"
+      },
+      {
+        "points": 40000,
+        "spend": 20000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 80000,
+        "spend": 40000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-eclipse-visa-infinite-privilege/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "bmo-viporter-world-elite-mastercard",
+    "bank": "BMO",
+    "name": "BMO VIPorter World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "viporter",
+    "annualFee": 199,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 45000,
+        "spend": 5000,
+        "months": 3.6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "110 days"
+      },
+      {
+        "points": 20000,
+        "spend": 10000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 35000,
+        "spend": 20000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "within first year, paid after anniversary"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Round-trip companion pass after $9,000 spend in 180 days; $1,000 Qualifying Spend boost; 6 months Instacart+ with $10 monthly credit",
+    "url": "https://www.bmo.com/en-ca/main/personal/credit-cards/bmo-viporter-world-elite-mastercard/",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-10-31"
+  },
+  {
+    "id": "rbc-more-rewards-visa-infinite",
+    "bank": "RBC",
+    "name": "More Rewards RBC Visa Infinite",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "more-rewards",
+    "annualFee": 0,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 20000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.rbcroyalbank.com/credit-cards/rewards/more-rewards-rbc-visa-infinite.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "rbc-avion-visa-infinite",
+    "bank": "RBC",
+    "name": "RBC Avion Visa Infinite",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "rbc-avion",
+    "annualFee": 120,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 35000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "on approval"
+      },
+      {
+        "points": 20000,
+        "spend": 5000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.rbcroyalbank.com/credit-cards/travel/rbc-avion-visa-infinite.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-02-24"
+  },
+  {
+    "id": "rbc-avion-visa-infinite-privilege",
+    "bank": "RBC",
+    "name": "RBC Avion Visa Infinite Privilege",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "rbc-avion",
+    "annualFee": 399,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 35000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "on approval"
+      },
+      {
+        "points": 20000,
+        "spend": 5000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 15000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "one-time anniversary bonus, posted 12-16 weeks after first account anniversary; no spend required"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.rbcroyalbank.com/credit-cards/travel/rbc-avion-visa-infinite-privilege.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-02-24"
+  },
+  {
+    "id": "rbc-british-airways-visa-infinite",
+    "bank": "RBC",
+    "name": "RBC British Airways Visa Infinite",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "british-airways-club",
+    "annualFee": 165,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 50000,
+        "spend": 6000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "Avios; legal terms say 90 days from account opening"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.rbcroyalbank.com/credit-cards/travel/rbc-british-airways-visa-infinite.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": null
+  },
+  {
+    "id": "rbc-cash-back-preferred-world-elite-mastercard",
+    "bank": "RBC",
+    "name": "RBC Cash Back Preferred World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "cash",
+    "annualFee": 120,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 30000,
+        "spend": 2000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.rbcroyalbank.com/credit-cards/cash-back/rbc-preferred-world-elite-mastercard.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-03-01"
+  },
+  {
+    "id": "rbc-westjet-world-elite-mastercard",
+    "bank": "RBC",
+    "name": "WestJet RBC World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "westjet",
+    "annualFee": 139,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 25000,
+        "spend": 0,
+        "months": 0,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "first purchase"
+      },
+      {
+        "points": 20000,
+        "spend": 5000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 10000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "one-time anniversary bonus for $10,000 spend in first 12 months"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "Welcome round-trip companion voucher (from $119 CAD) after first purchase",
+    "url": "https://www.rbcroyalbank.com/credit-cards/travel/westjet-rbc-world-elite-mastercard.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-02-02"
+  },
+  {
+    "id": "scotiabank-momentum-visa-infinite",
+    "bank": "Scotiabank",
+    "name": "Scotia Momentum Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "cash",
+    "annualFee": 120,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 20000,
+        "spend": 2000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "10% cash back on first $2,000 in 3 months, maxed ($200)"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "0% balance transfers for 12 months",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-04-30"
+  },
+  {
+    "id": "scotiabank-amex",
+    "bank": "Scotiabank",
+    "name": "Scotiabank American Express Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "scene-plus",
+    "annualFee": 0,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 2500,
+        "spend": 250,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 2500,
+        "spend": 1000,
+        "months": 3,
+        "cumulative": true,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/no-fee-amex-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-07-01"
+  },
+  {
+    "id": "scotiabank-gold-amex",
+    "bank": "Scotiabank",
+    "name": "Scotiabank Gold American Express Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "scene-plus",
+    "annualFee": 120,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 40000,
+        "spend": 2000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 25000,
+        "spend": 7500,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/gold-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-01-03"
+  },
+  {
+    "id": "scotiabank-passport-visa-infinite",
+    "bank": "Scotiabank",
+    "name": "Scotiabank Passport Visa Infinite Card",
+    "network": "Visa",
+    "tier": "Visa Infinite",
+    "program": "scene-plus",
+    "annualFee": 150,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 15000,
+        "spend": 3000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 20000,
+        "spend": 10000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-01-03"
+  },
+  {
+    "id": "scotiabank-passport-visa-infinite-privilege",
+    "bank": "Scotiabank",
+    "name": "Scotiabank Passport Visa Infinite Privilege Card",
+    "network": "Visa",
+    "tier": "Visa Infinite Privilege",
+    "program": "scene-plus",
+    "annualFee": 599,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 40000,
+        "spend": 3000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 30000,
+        "spend": 20000,
+        "months": 6,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 14,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "one eligible purchase during the 14th month"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-privilege-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-01-03"
+  },
+  {
+    "id": "scotiabank-platinum-amex",
+    "bank": "Scotiabank",
+    "name": "Scotiabank Platinum American Express Card",
+    "network": "American Express",
+    "tier": "Amex",
+    "program": "scene-plus",
+    "annualFee": 399,
+    "firstYearFree": false,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 45000,
+        "spend": 5000,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false
+      },
+      {
+        "points": 25000,
+        "spend": 10000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": false
+      },
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 14,
+        "cumulative": false,
+        "anniversary": true,
+        "note": "one eligible purchase during the 14th month"
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "",
+    "url": "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/platinum-card.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-07-01"
+  },
+  {
+    "id": "nbc-world-elite-mastercard",
+    "bank": "National Bank",
+    "name": "National Bank World Elite Mastercard",
+    "network": "Mastercard",
+    "tier": "World Elite",
+    "program": "nbc-a-la-carte",
+    "annualFee": 150,
+    "firstYearFree": true,
+    "secondYearFree": false,
+    "offer": [
+      {
+        "points": 5000,
+        "spend": 5000,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "$5,000 net purchases in first 90 days; credited by end of month 6"
+      },
+      {
+        "points": 10000,
+        "spend": 20000,
+        "months": 12,
+        "cumulative": true,
+        "anniversary": true,
+        "note": "$20,000 net purchases in first 12 months; credited by end of month 15"
+      },
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 3,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "enroll in credit card payment insurance for at least 90 days",
+        "conditional": true
+      },
+      {
+        "points": 10000,
+        "spend": 0,
+        "months": 6,
+        "cumulative": false,
+        "anniversary": false,
+        "note": "open eligible first NBC chequing account within 14 days of applying and keep it 180 days; credited by end of month 9",
+        "conditional": true
+      }
+    ],
+    "cashCredits": 0,
+    "perks": "First-year $150 fee rebate via the 'exclusive offer' page (nbc.ca/exclusive); standard card page shows same 35,000 pts without the fee rebate. Entry into draw for $10,000 travel certificates.",
+    "url": "https://www.nbc.ca/personal/mastercard-credit-cards/promotions/exclusive-offer.html",
+    "lastChecked": "2026-12-12",
+    "unverified": false,
+    "expires": "2027-03-31"
+  }
+]

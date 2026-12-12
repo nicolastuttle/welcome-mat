@@ -1,0 +1,118 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { totalSpend, computeOffer } from '../js/calc.js';
+
+const cpp = { aeroplan: 2.1 };
+
+const td = (over = {}) => ({
+  id: 'td-aeroplan-visa-infinite',
+  program: 'aeroplan',
+  annualFee: 139,
+  firstYearFree: true,
+  secondYearFree: false,
+  cashCredits: 0,
+  offer: [
+    { points: 10000, spend: 0, months: 0, note: 'first purchase' },
+    { points: 20000, spend: 7500, months: 6, cumulative: true },
+    { points: 20000, spend: 12000, months: 12, cumulative: true, anniversary: true },
+  ],
+  ...over,
+});
+
+test('totalSpend: cumulative parts take the max', () => {
+  assert.equal(totalSpend([{ spend: 0 }, { spend: 7500, cumulative: true }, { spend: 12000, cumulative: true }]), 12000);
+});
+
+test('totalSpend: non-cumulative parts add', () => {
+  assert.equal(totalSpend([{ spend: 1000 }, { spend: 500 }]), 1500);
+});
+
+test('toggle on includes anniversary parts and the second-year fee', () => {
+  const r = computeOffer(td(), cpp, { includeAnniversary: true });
+  assert.equal(r.points, 50000);
+  assert.equal(r.rewardValue, 1050);
+  assert.equal(r.fees, 139);
+  assert.equal(r.netValue, 911);
+  assert.equal(r.totalSpend, 12000);
+  assert.equal(r.months, 12);
+  assert.equal(r.hasAnniversary, true);
+  assert.ok(Math.abs(r.pct - 7.5917) < 0.001);
+});
+
+test('toggle off drops anniversary parts and fee', () => {
+  const r = computeOffer(td(), cpp, { includeAnniversary: false });
+  assert.equal(r.points, 30000);
+  assert.equal(r.fees, 0);
+  assert.equal(r.netValue, 630);
+  assert.equal(r.totalSpend, 7500);
+  assert.equal(r.months, 6);
+});
+
+test('secondYearFree removes the anniversary fee', () => {
+  const r = computeOffer(td({ secondYearFree: true }), cpp, { includeAnniversary: true });
+  assert.equal(r.fees, 0);
+});
+
+test('only anniversary parts with toggle off, fee charged', () => {
+  const card = td({
+    annualFee: 120,
+    firstYearFree: false,
+    offer: [{ points: 20000, spend: 5000, months: 12, anniversary: true }],
+  });
+  const r = computeOffer(card, cpp, { includeAnniversary: false });
+  assert.equal(r.points, 0);
+  assert.equal(r.fees, 120);
+  assert.equal(r.netValue, -120);
+});
+
+test('zero spend gives null pct', () => {
+  const card = td({ offer: [{ points: 5000, spend: 0, months: 0 }] });
+  assert.equal(computeOffer(card, cpp, { includeAnniversary: true }).pct, null);
+});
+
+test('unknown program values points at zero, no NaN', () => {
+  const r = computeOffer(td({ program: 'nope', cashCredits: 50 }), cpp, { includeAnniversary: true });
+  assert.equal(r.rewardValue, 50);
+  assert.ok(!Number.isNaN(r.netValue));
+});
+
+test('missing cashCredits counts as 0', () => {
+  const card = td();
+  delete card.cashCredits;
+  assert.equal(computeOffer(card, cpp, { includeAnniversary: true }).rewardValue, 1050);
+});
+
+test('conditional parts are excluded from points, spend and months', () => {
+  const card = td({
+    offer: [
+      { points: 20000, spend: 3000, months: 3 },
+      { points: 10000, spend: 9000, months: 24, conditional: true },
+    ],
+  });
+  const r = computeOffer(card, cpp, { includeAnniversary: true });
+  assert.equal(r.points, 20000);
+  assert.equal(r.totalSpend, 3000);
+  assert.equal(r.months, 3);
+});
+
+test('conditional-only anniversary part does not set hasAnniversary or add a fee', () => {
+  const card = td({
+    offer: [
+      { points: 20000, spend: 3000, months: 3 },
+      { points: 10000, spend: 9000, months: 12, anniversary: true, conditional: true },
+    ],
+  });
+  const r = computeOffer(card, cpp, { includeAnniversary: true });
+  assert.equal(r.hasAnniversary, false);
+  assert.equal(r.fees, 0);
+});
+
+test('no anniversary parts: hasAnniversary false', () => {
+  const card = td({ offer: [{ points: 20000, spend: 3000, months: 3 }] });
+  assert.equal(computeOffer(card, cpp, { includeAnniversary: true }).hasAnniversary, false);
+});
+
+test('first year not free with anniversary part and toggle on: two annual fees', () => {
+  const r = computeOffer(td({ firstYearFree: false }), cpp, { includeAnniversary: true });
+  assert.equal(r.fees, 278);
+});

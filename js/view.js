@@ -1,0 +1,91 @@
+const SETTINGS_KEY = 'welcome-mat:settings';
+const SORT_KEYS = ['net', 'pct', 'spend', 'fee'];
+const LIST_FILTERS = [
+  ['program', 'programs', 'program'],
+  ['bank', 'banks', 'bank'],
+  ['network', 'networks', 'network'],
+];
+
+export const MONTHS_TOLERANCE = 0.7;
+
+const inList = (list, v) => list.length === 0 || list.includes(v);
+
+export function filterRows(rows, f) {
+  return rows.filter(({ card, calc }) =>
+    (f.maxSpend == null || calc.totalSpend <= f.maxSpend) &&
+    (f.maxMonths == null || calc.months <= f.maxMonths + MONTHS_TOLERANCE) &&
+    inList(f.programs, card.program) &&
+    inList(f.banks, card.bank) &&
+    inList(f.networks, card.network));
+}
+
+const sortValue = {
+  net: (r) => r.calc.netValue,
+  pct: (r) => r.calc.pct,
+  spend: (r) => r.calc.totalSpend,
+  fee: (r) => r.card.annualFee,
+};
+
+export function sortRows(rows, key, dir) {
+  const get = sortValue[key];
+  const sign = dir === 'asc' ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = get(a);
+    const y = get(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (x - y) * sign;
+  });
+}
+
+const positive = (s) => {
+  const n = s === null || s === '' ? NaN : Number(s);
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+export function parseHash(hash) {
+  const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''));
+  const filters = { maxSpend: positive(p.get('spend')), maxMonths: positive(p.get('months')) };
+  for (const [param, name] of LIST_FILTERS) {
+    filters[name] = (p.get(param) ?? '').split(',').filter(Boolean);
+  }
+  const sort = SORT_KEYS.includes(p.get('sort')) ? p.get('sort') : 'net';
+  const dir = p.get('dir') === 'asc' || p.get('dir') === 'desc' ? p.get('dir') : 'desc';
+  return { filters, sort, dir };
+}
+
+export function toHash({ filters, sort, dir }) {
+  const p = new URLSearchParams();
+  if (filters.maxSpend != null) p.set('spend', String(filters.maxSpend));
+  if (filters.maxMonths != null) p.set('months', String(filters.maxMonths));
+  for (const [param, name] of LIST_FILTERS) {
+    if (filters[name].length) p.set(param, filters[name].join(','));
+  }
+  if (sort !== 'net') p.set('sort', sort);
+  if (dir !== 'desc') p.set('dir', dir);
+  return p.toString();
+}
+
+export function loadSettings(storage, defaults) {
+  let stored = {};
+  try {
+    const parsed = JSON.parse(storage.getItem(SETTINGS_KEY));
+    if (parsed && typeof parsed === 'object') stored = parsed;
+  } catch { /* fall back to defaults */ }
+  const storedCpp = stored.cpp && typeof stored.cpp === 'object' ? stored.cpp : {};
+  const cpp = {};
+  for (const [program, def] of Object.entries(defaults)) {
+    const v = storedCpp[program];
+    cpp[program] = typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : def;
+  }
+  return { cpp, includeAnniversary: typeof stored.includeAnniversary === 'boolean' ? stored.includeAnniversary : true };
+}
+
+export function saveSettings(storage, settings, defaults) {
+  const cpp = {};
+  for (const [program, v] of Object.entries(settings.cpp)) {
+    if (v !== defaults[program]) cpp[program] = v;
+  }
+  storage.setItem(SETTINGS_KEY, JSON.stringify({ cpp, includeAnniversary: settings.includeAnniversary }));
+}
