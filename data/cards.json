@@ -124,8 +124,7 @@
         "spend": 30000,
         "months": 12,
         "cumulative": true,
-        "anniversary": true,
-        "note": "within first year, paid after anniversary"
+        "anniversary": false
       }
     ],
     "cashCredits": 0,
