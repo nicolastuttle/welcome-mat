@@ -50,8 +50,16 @@ function cardCell(card) {
     extra.map((t) => `<div class="muted">${esc(t)}</div>`).join('');
 }
 
+// Only needed when a second year's fee can be involved.
+function feeBreakdown(card, calc) {
+  if (!card.annualFee || !settings.includeAnniversary || !calc.hasAnniversary) return '';
+  const amount = money.format(card.annualFee);
+  return `<div class="muted">yr 1 ${card.firstYearFree ? 'waived' : amount}</div>` +
+    `<div class="muted">yr 2 ${card.secondYearFree ? 'waived' : amount}</div>`;
+}
+
 function rowHtml({ card, calc }) {
-  const fee = `${money.format(card.annualFee)}${card.firstYearFree ? ' (FYF)' : ''}`;
+  const fee = `${money.format(calc.fees)}${feeBreakdown(card, calc)}`;
   const programName = valuations.programs[card.program]?.name ?? card.program;
   return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card)}</td>` +
     `<td class="num">${money.format(calc.totalSpend)}</td><td class="num">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +

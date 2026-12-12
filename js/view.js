@@ -23,7 +23,7 @@ const sortValue = {
   net: (r) => r.calc.netValue,
   pct: (r) => r.calc.pct,
   spend: (r) => r.calc.totalSpend,
-  fee: (r) => r.card.annualFee,
+  fee: (r) => r.calc.fees,
 };
 
 export function sortRows(rows, key, dir) {

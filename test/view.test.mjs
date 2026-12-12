@@ -4,7 +4,7 @@ import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveS
 
 const row = (id, program, bank, network, annualFee, totalSpend, months, netValue, pct) => ({
   card: { id, program, bank, network, annualFee },
-  calc: { totalSpend, months, netValue, pct },
+  calc: { totalSpend, months, netValue, pct, fees: annualFee },
 });
 const rows = [
   row('a', 'aeroplan', 'TD', 'visa', 139, 5000, 4, 900, 18),
@@ -109,4 +109,10 @@ test('maxMonths tolerates about 20 days but not a whole extra month', () => {
   assert.equal(filterRows(m(3.6), f({ maxMonths: 3 })).length, 1);
   assert.equal(filterRows(m(13), f({ maxMonths: 12 })).length, 0);
   assert.equal(filterRows(m(6), f({ maxMonths: 6 })).length, 1);
+});
+
+test('fee sort uses the fees counted in the calculation', () => {
+  const a = { card: { id: 'a', annualFee: 100 }, calc: { fees: 200 } };
+  const b = { card: { id: 'b', annualFee: 150 }, calc: { fees: 150 } };
+  assert.deepEqual(sortRows([b, a], 'fee', 'desc').map((r) => r.card.id), ['a', 'b']);
 });
