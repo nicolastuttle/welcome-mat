@@ -35,6 +35,7 @@ Click **Min spend**, **Fees**, **Net** or **Return %** to sort by that column. C
 - **Show**: limit the list to the top 5, 10 or 20.
 - **Program**, **Bank**, **Network**: show only the ones you pick.
 - **Include anniversary bonuses**: count bonuses paid after the first year, along with the second-year fee.
+- **Include second-year fee**: shown when anniversary bonuses are included. Turn it off to count those bonuses without the second year's fee.
 - **Reset filters**: go back to the full list.
 
 Filters and sorting are kept in the page address, so you can bookmark or share a filtered view.

@@ -6,7 +6,7 @@ export function totalSpend(parts) {
   return total;
 }
 
-export function computeOffer(card, cppByProgram, { includeAnniversary }) {
+export function computeOffer(card, cppByProgram, { includeAnniversary, includeSecondYearFee = true }) {
   const active = card.offer.filter((p) => !p.conditional);
   const hasAnniversary = active.some((p) => p.anniversary);
   const parts = active.filter((p) => includeAnniversary || !p.anniversary);
@@ -16,7 +16,7 @@ export function computeOffer(card, cppByProgram, { includeAnniversary }) {
   const rewardValue = (points * cpp) / 100 + (card.cashCredits ?? 0);
   const fees =
     (card.firstYearFree ? 0 : card.annualFee) +
-    (includeAnniversary && hasAnniversary && !card.secondYearFree ? card.annualFee : 0);
+    (includeAnniversary && includeSecondYearFee && hasAnniversary && !card.secondYearFree ? card.annualFee : 0);
   const netValue = rewardValue - fees;
   const spend = totalSpend(parts);
   const months = Math.max(0, ...parts.map((p) => p.months));

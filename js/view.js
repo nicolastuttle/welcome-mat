@@ -85,7 +85,8 @@ export function loadSettings(storage, defaults) {
     const v = storedCpp[program];
     cpp[program] = typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : def;
   }
-  return { cpp, includeAnniversary: typeof stored.includeAnniversary === 'boolean' ? stored.includeAnniversary : true };
+  const bool = (v) => (typeof v === 'boolean' ? v : true);
+  return { cpp, includeAnniversary: bool(stored.includeAnniversary), includeSecondYearFee: bool(stored.includeSecondYearFee) };
 }
 
 export function saveSettings(storage, settings, defaults) {
@@ -93,5 +94,5 @@ export function saveSettings(storage, settings, defaults) {
   for (const [program, v] of Object.entries(settings.cpp)) {
     if (v !== defaults[program]) cpp[program] = v;
   }
-  storage.setItem(SETTINGS_KEY, JSON.stringify({ cpp, includeAnniversary: settings.includeAnniversary }));
+  storage.setItem(SETTINGS_KEY, JSON.stringify({ cpp, includeAnniversary: settings.includeAnniversary, includeSecondYearFee: settings.includeSecondYearFee }));
 }

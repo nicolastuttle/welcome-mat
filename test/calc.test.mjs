@@ -116,3 +116,9 @@ test('first year not free with anniversary part and toggle on: two annual fees',
   const r = computeOffer(td({ firstYearFree: false }), cpp, { includeAnniversary: true });
   assert.equal(r.fees, 278);
 });
+
+test('second-year fee toggle off: anniversary parts counted without the second fee', () => {
+  const r = computeOffer(td({ firstYearFree: false }), cpp, { includeAnniversary: true, includeSecondYearFee: false });
+  assert.equal(r.fees, 139);
+  assert.equal(r.points, computeOffer(td(), cpp, { includeAnniversary: true }).points);
+});

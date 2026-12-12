@@ -46,7 +46,7 @@ function cardCell(card) {
 
 // Only needed when a second year's fee can be involved.
 function feeBreakdown(card, calc) {
-  if (!card.annualFee || !settings.includeAnniversary || !calc.hasAnniversary) return '';
+  if (!card.annualFee || !settings.includeAnniversary || !settings.includeSecondYearFee || !calc.hasAnniversary) return '';
   const amount = money.format(card.annualFee);
   return `<div class="muted">yr 1 ${card.firstYearFree ? 'waived' : amount}</div>` +
     `<div class="muted">yr 2 ${card.secondYearFree ? 'waived' : amount}</div>`;
@@ -72,6 +72,8 @@ function render() {
   $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
   $('f-top').value = top == null ? '' : String(top);
   $('f-anniv').checked = settings.includeAnniversary;
+  $('f-fee2').checked = settings.includeSecondYearFee;
+  $('f-fee2-label').hidden = !settings.includeAnniversary;
   for (const [id, key] of [['f-program', 'programs'], ['f-bank', 'banks'], ['f-network', 'networks']]) {
     const el = $(id);
     for (const box of el.querySelectorAll('input')) box.checked = filters[key].includes(box.value);
@@ -134,10 +136,15 @@ function syncValuationInputs() {
 }
 
 function bind() {
-  const onFilter = (e) => e.target.id !== 'f-anniv' && setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
+  const onFilter = (e) => !['f-anniv', 'f-fee2'].includes(e.target.id) && setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
   $('filters').addEventListener('input', onFilter);
   $('f-anniv').addEventListener('change', (e) => {
     settings.includeAnniversary = e.target.checked;
+    persist();
+    render();
+  });
+  $('f-fee2').addEventListener('change', (e) => {
+    settings.includeSecondYearFee = e.target.checked;
     persist();
     render();
   });

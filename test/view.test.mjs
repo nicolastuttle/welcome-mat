@@ -83,23 +83,23 @@ const fakeStorage = (init) => {
 };
 const defs = { aeroplan: 2, 'scene-plus': 1 };
 test('invalid JSON gives defaults', () => {
-  assert.deepEqual(loadSettings(fakeStorage({ 'welcome-mat:settings': '{not json' }), defs), { cpp: defs, includeAnniversary: true });
-  assert.deepEqual(loadSettings(fakeStorage(), defs), { cpp: defs, includeAnniversary: true });
+  assert.deepEqual(loadSettings(fakeStorage({ 'welcome-mat:settings': '{not json' }), defs), { cpp: defs, includeAnniversary: true, includeSecondYearFee: true });
+  assert.deepEqual(loadSettings(fakeStorage(), defs), { cpp: defs, includeAnniversary: true, includeSecondYearFee: true });
 });
 test('invalid stored values fall back per program', () => {
   const st = fakeStorage({ 'welcome-mat:settings': JSON.stringify({ cpp: { aeroplan: 'x', 'scene-plus': 0.9 } }) });
-  assert.deepEqual(loadSettings(st, defs), { cpp: { aeroplan: 2, 'scene-plus': 0.9 }, includeAnniversary: true });
+  assert.deepEqual(loadSettings(st, defs), { cpp: { aeroplan: 2, 'scene-plus': 0.9 }, includeAnniversary: true, includeSecondYearFee: true });
 });
 test('save then load round trips', () => {
   const st = fakeStorage();
-  const s = { cpp: { aeroplan: 2.5, 'scene-plus': 0 }, includeAnniversary: false };
+  const s = { cpp: { aeroplan: 2.5, 'scene-plus': 0 }, includeAnniversary: false, includeSecondYearFee: false };
   saveSettings(st, s, defs);
   assert.deepEqual(loadSettings(st, defs), s);
 });
 test('only overrides are stored, so new defaults show through', () => {
   const st = fakeStorage();
-  saveSettings(st, { cpp: { aeroplan: 2.5, 'scene-plus': 1 }, includeAnniversary: true }, defs);
-  assert.deepEqual(JSON.parse(st.getItem('welcome-mat:settings')), { cpp: { aeroplan: 2.5 }, includeAnniversary: true });
+  saveSettings(st, { cpp: { aeroplan: 2.5, 'scene-plus': 1 }, includeAnniversary: true, includeSecondYearFee: true }, defs);
+  assert.deepEqual(JSON.parse(st.getItem('welcome-mat:settings')), { cpp: { aeroplan: 2.5 }, includeAnniversary: true, includeSecondYearFee: true });
   const loaded = loadSettings(st, { aeroplan: 2, 'scene-plus': 1.2 });
   assert.deepEqual(loaded.cpp, { aeroplan: 2.5, 'scene-plus': 1.2 });
 });
