@@ -29,7 +29,7 @@ function partText(card, p) {
 function offerCell(card) {
   return card.offer.map((p) => {
     const off = p.conditional || (p.anniversary && !settings.includeAnniversary);
-    const mark = p.anniversary ? ' <span class="tag">12 mo</span>' : '';
+    const mark = p.anniversary ? ' <span class="tag anniv" title="Requires keeping the card past its first anniversary; the second-year fee applies">anniversary</span>' : '';
     const title = p.note && p.spend > 0 && !p.conditional ? ` title="${esc(p.note)}"` : '';
     return `<div class="offer-line${off ? ' off' : ''}"${title}>${esc(partText(card, p))}${mark}</div>`;
   }).join('');
@@ -132,7 +132,7 @@ function syncValuationInputs() {
 }
 
 function bind() {
-  const onFilter = () => setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
+  const onFilter = (e) => e.target.id !== 'f-anniv' && setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
   $('filters').addEventListener('input', onFilter);
   $('f-anniv').addEventListener('change', (e) => {
     settings.includeAnniversary = e.target.checked;
