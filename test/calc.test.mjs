@@ -153,10 +153,33 @@ test('max months counts only the tiers that fit, within tolerance', () => {
   assert.equal(r.totalSpend, 5000);
 });
 
-test('no spend tier fits: whole offer counted, so the filter rejects it', () => {
-  const card = td();
-  const r = computeOffer(card, cpp, { ...on, maxSpend: 2000 });
-  assert.equal(r.totalSpend, 12000);
+test('only the first-purchase tier fits: card kept on it alone', () => {
+  const r = computeOffer(td(), cpp, { ...on, maxSpend: 2000 });
+  assert.equal(r.points, 10000);
+  assert.equal(r.totalSpend, 0);
+  assert.equal(r.fees, 0);
+});
+
+test('zero-spend anniversary tier after a skipped tier still counts, with its fee', () => {
+  const avion = bmo({
+    annualFee: 399,
+    firstYearFree: false,
+    offer: [
+      { points: 35000, spend: 0, months: 0 },
+      { points: 20000, spend: 5000, months: 6 },
+      { points: 15000, spend: 0, months: 0, anniversary: true },
+    ],
+  });
+  const r = computeOffer(avion, cpp, { ...on, maxSpend: 3000 });
+  assert.equal(r.points, 50000);
+  assert.equal(r.parts.length, 2);
+  assert.equal(r.fees, 798);
+  assert.equal(r.totalSpend, 0);
+});
+
+test('no tier fits: whole offer counted, so the filter rejects it', () => {
+  const r = computeOffer(bmo(), cpp, { ...on, maxSpend: 2000 });
+  assert.equal(r.totalSpend, 20000);
   assert.equal(r.parts.length, 3);
 });
 
@@ -168,6 +191,7 @@ test('non-cumulative tiers add toward max spend; zero-spend late tiers respect m
     ],
   });
   assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 9000 }).points, 60000);
+  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 3000 }).points, 25000);
   assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 10000 }).points, 85000);
   const plat = bmo({ offer: [{ points: 100000, spend: 10000, months: 3 }, { points: 50000, spend: 0, months: 17, anniversary: true }] });
   assert.equal(computeOffer(plat, cpp, { ...on, maxMonths: 6 }).points, 100000);

@@ -9,16 +9,17 @@ export function totalSpend(parts) {
   return total;
 }
 
-// The leading tiers whose combined spend and timeframe fit the limits. Null when no
-// spend tier fits, unless every tier does (e.g. an offer with no spend requirement).
+// The tiers, in order, that can be earned within the limits: each is kept if the spend of
+// the tiers kept so far plus its own, and its timeframe, still fit. Zero-spend tiers (on
+// approval, first purchase, anniversary) always fit on spend. Null when no tier fits.
 export function fittingTiers(parts, { maxSpend = null, maxMonths = null } = {}) {
-  const fits = (p, i) =>
-    (maxSpend == null || totalSpend(parts.slice(0, i + 1)) <= maxSpend) &&
-    (maxMonths == null || p.months <= maxMonths + MONTHS_TOLERANCE);
-  const n = parts.findIndex((p, i) => !fits(p, i));
-  if (n === -1) return parts;
-  const kept = parts.slice(0, n);
-  return kept.some((p) => p.spend > 0) ? kept : null;
+  const kept = [];
+  for (const p of parts) {
+    const spendOk = maxSpend == null || totalSpend([...kept, p]) <= maxSpend;
+    const monthsOk = maxMonths == null || p.months <= maxMonths + MONTHS_TOLERANCE;
+    if (spendOk && monthsOk) kept.push(p);
+  }
+  return kept.length || parts.length === 0 ? kept : null;
 }
 
 export function computeOffer(card, cppByProgram, { includeAnniversary, includeSecondYearFee = true, maxSpend = null, maxMonths = null }) {
