@@ -23,7 +23,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,
@@ -57,7 +57,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,
@@ -91,7 +91,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,
@@ -273,7 +273,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,
@@ -307,7 +307,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,
@@ -341,7 +341,7 @@
         "months": 13,
         "cumulative": false,
         "anniversary": true,
-        "note": "spend in month 13"
+        "inMonth": true
       }
     ],
     "cashCredits": 0,

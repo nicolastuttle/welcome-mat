@@ -21,7 +21,8 @@ function persist() {
 
 function partText(card, p) {
   const reward = card.program === 'cash' ? `${money.format(p.points / 100)} cash back` : `${num.format(p.points)} pts`;
-  const spend = p.spend > 0 ? `${money.format(p.spend)} in ${fmtMonths(p.months).replace(' ', ' ')}` : '';
+  // inMonth: the spend must fall within that one month (e.g. month 13), not across the whole span.
+  const spend = p.spend > 0 ? `${money.format(p.spend)} in ${p.inMonth ? `month ${p.months}` : fmtMonths(p.months).replace(' ', ' ')}` : '';
   const inlineNote = p.note && (p.spend === 0 || p.conditional) ? p.note : '';
   return [p.points > 0 ? reward : '', spend, inlineNote].filter(Boolean).join(' · ');
 }

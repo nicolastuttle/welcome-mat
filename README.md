@@ -87,6 +87,7 @@ Each part of `offer`:
 | `months` | Spend window in months. 0 if none. For days, use days / 30.4 to one decimal (110 days is 3.6). |
 | `cumulative` | The `spend` target includes spend from earlier parts, such as "$7,500 total in 6 months". |
 | `anniversary` | The part needs the card held past 12 months. |
+| `inMonth` | The spend must happen within month `months` itself, such as "$3,500 in month 13", not over the whole period. |
 | `conditional` | The part depends on something other than spending. Shown greyed out and not valued. |
 | `note` | Short text shown with the part. |
 
