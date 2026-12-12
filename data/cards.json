@@ -151,6 +151,7 @@
         "months": 12,
         "cumulative": false,
         "anniversary": false,
+        "showNote": true,
         "note": "1,250 pts each monthly billing period with $750 spend, up to 12 months; fee is $15.99/month"
       }
     ],
@@ -178,6 +179,7 @@
         "months": 12,
         "cumulative": false,
         "anniversary": false,
+        "showNote": true,
         "note": "5,000 pts each monthly billing period with $1,000 spend, up to 12 months"
       }
     ],
@@ -849,6 +851,7 @@
         "months": 12,
         "cumulative": true,
         "anniversary": false,
+        "showNote": true,
         "note": "$12,000 within 365 days; account must remain open 12 months"
       }
     ],
@@ -892,6 +895,7 @@
         "months": 12,
         "cumulative": true,
         "anniversary": false,
+        "showNote": true,
         "note": "$24,000 within 365 days; account must remain open 12 months"
       }
     ],

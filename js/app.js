@@ -27,19 +27,29 @@ function partText(card, p) {
   return [p.points > 0 ? reward : '', spend, inlineNote].filter(Boolean).join(' · ');
 }
 
+const ANNIV_NOTE = 'Requires keeping the card past its first anniversary; the second-year fee applies';
+
+// The anniversary explanation opens on tap rather than as a hover tooltip, which touch screens can't open.
+// Notes on spend tiers mostly repeat the spend and months already on the line, so only those
+// flagged showNote (monthly structures, account conditions) get a line of their own.
 function offerCell(card, calc) {
   return card.offer.map((p) => {
     const off = !calc.parts.includes(p);
-    const mark = p.anniversary ? ' <span class="tag anniv" title="Requires keeping the card past its first anniversary; the second-year fee applies">anniversary</span>' : '';
-    const title = p.note && p.spend > 0 && !p.conditional ? ` title="${esc(p.note)}"` : '';
-    return `<div class="offer-line${off ? ' off' : ''}"${title}>${esc(partText(card, p))}${mark}</div>`;
+    const anniv = p.anniversary
+      ? ' <button type="button" class="toggle anniv" aria-expanded="false">anniversary</button>' +
+        `<div class="muted note" hidden>${esc(ANNIV_NOTE)}</div>`
+      : '';
+    const note = p.showNote && p.note && p.spend > 0 && !p.conditional ? `<div class="muted note">${esc(p.note)}</div>` : '';
+    return `<div class="offer-line${off ? ' off' : ''}">${esc(partText(card, p))}${anniv}${note}</div>`;
   }).join('');
 }
 
 function cardCell(card) {
   // Bank and network repeat for Amex-issued cards; show each name once.
   const sub = [...new Set([card.bank, card.network, card.tier].filter(Boolean))].join(' · ');
-  const perks = card.perks ? `<div class="muted clamp" title="${esc(card.perks)}">${esc(card.perks)}</div>` : '';
+  // "more" is unhidden by fitPerks() only when the text overflows its two lines.
+  const perks = card.perks ? `<div class="perks"><div class="muted clamp" title="${esc(card.perks)}">${esc(card.perks)}</div>` +
+    `<button type="button" class="toggle more" aria-expanded="false" hidden>more</button></div>` : '';
   const extra = [card.unverified ? 'unverified' : '', card.expires ? `ends ${card.expires}` : ''].filter(Boolean);
   return `<a href="${esc(card.url)}">${esc(card.name)}</a><div class="muted">${esc(sub)}</div>${perks}` +
     extra.map((t) => `<div class="muted">${esc(t)}</div>`).join('');
@@ -92,6 +102,17 @@ function render() {
     ? `${rows.length} of ${cards.length} cards`
     : `Showing ${rows.length} of ${matched.length} matching cards (${cards.length} total)`;
   $('rows').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<tr><td colspan="9" class="empty">No cards match these filters.</td></tr>';
+  fitPerks();
+}
+
+// Show "more" only on perks that are cut off; expanded ones keep their button so they can collapse.
+function fitPerks() {
+  for (const box of $('rows').querySelectorAll('.perks')) {
+    const text = box.firstElementChild;
+    const btn = box.querySelector('.more');
+    if (btn.getAttribute('aria-expanded') === 'true') continue;
+    btn.hidden = text.scrollHeight <= text.clientHeight;
+  }
 }
 
 function setState(next) {
@@ -186,6 +207,19 @@ function bind() {
     render();
   });
   window.addEventListener('hashchange', render);
+  window.addEventListener('resize', fitPerks);
+  $('rows').addEventListener('click', (e) => {
+    const btn = e.target.closest('button.toggle');
+    if (!btn) return;
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    if (btn.classList.contains('more')) {
+      btn.previousElementSibling.classList.toggle('clamp', !open);
+      btn.textContent = open ? 'less' : 'more';
+    } else {
+      btn.nextElementSibling.hidden = !open;
+    }
+  });
 
   const menus = [...document.querySelectorAll('details.multi')];
   for (const d of menus) {

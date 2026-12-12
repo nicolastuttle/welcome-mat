@@ -26,7 +26,7 @@ Click **Min spend**, **Fees**, **Net** or **Return %** to sort by that column. C
 
 - **anniversary**: this part is paid only if you keep the card past its first year, so the second year's fee would apply. These are left out unless you turn on **Include anniversary bonuses**. When they are included, Fees shows year 1 and year 2 separately.
 - **Greyed out**: this part needs something other than spending, such as buying payment insurance or opening a bank account. It is shown for reference but not counted in the value.
-- Some parts carry a note, shown beside the part or when you hover over it.
+- Some parts carry a note, shown beside or under the part. Tap **anniversary** for what it means, and **more** to read a card's full perks.
 
 ## Filters
 
@@ -89,7 +89,8 @@ Each part of `offer`:
 | `anniversary` | The part needs the card held past 12 months. |
 | `inMonth` | The spend must happen within month `months` itself, such as "$3,500 in month 13", not over the whole period. |
 | `conditional` | The part depends on something other than spending. Shown greyed out and not valued. |
-| `note` | Short text shown with the part. |
+| `note` | Short text shown with the part when it needs no spend or is greyed out; otherwise kept for reference only. |
+| `showNote` | Show the `note` under a spend part too, for details the spend and months don't cover, such as a monthly bonus structure or a condition like keeping the account open. |
 
 ### Add or edit a card
 
