@@ -39,6 +39,10 @@ export function sortRows(rows, key, dir) {
   });
 }
 
+export function limitRows(rows, top) {
+  return top == null ? rows : rows.slice(0, top);
+}
+
 const positive = (s) => {
   const n = s === null || s === '' ? NaN : Number(s);
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -52,10 +56,11 @@ export function parseHash(hash) {
   }
   const sort = SORT_KEYS.includes(p.get('sort')) ? p.get('sort') : 'net';
   const dir = p.get('dir') === 'asc' || p.get('dir') === 'desc' ? p.get('dir') : 'desc';
-  return { filters, sort, dir };
+  const topN = positive(p.get('top'));
+  return { filters, sort, dir, top: Number.isInteger(topN) ? topN : null };
 }
 
-export function toHash({ filters, sort, dir }) {
+export function toHash({ filters, sort, dir, top = null }) {
   const p = new URLSearchParams();
   if (filters.maxSpend != null) p.set('spend', String(filters.maxSpend));
   if (filters.maxMonths != null) p.set('months', String(filters.maxMonths));
@@ -64,6 +69,7 @@ export function toHash({ filters, sort, dir }) {
   }
   if (sort !== 'net') p.set('sort', sort);
   if (dir !== 'desc') p.set('dir', dir);
+  if (top != null) p.set('top', String(top));
   return p.toString();
 }
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterRows, sortRows, parseHash, toHash, loadSettings, saveSettings } from '../js/view.js';
+import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings } from '../js/view.js';
 
 const row = (id, program, bank, network, annualFee, totalSpend, months, netValue, pct) => ({
   card: { id, program, bank, network, annualFee },
@@ -44,12 +44,13 @@ test('sort net desc, spend and fee, without mutating', () => {
   assert.deepEqual(rows, copy);
 });
 
-const defaults = { filters: noFilters, sort: 'net', dir: 'desc' };
+const defaults = { filters: noFilters, sort: 'net', dir: 'desc', top: null };
 test('hash round trip', () => {
   const s = {
     filters: { maxSpend: 5000, maxMonths: 6, programs: ['aeroplan', 'scene-plus'], banks: ['TD'], networks: ['visa', 'amex'] },
     sort: 'pct',
     dir: 'asc',
+    top: 10,
   };
   assert.deepEqual(parseHash(toHash(s)), s);
   assert.deepEqual(parseHash('#' + toHash(s)), s);
@@ -58,6 +59,19 @@ test('garbage and empty hash give defaults', () => {
   assert.deepEqual(parseHash('#garbage&&='), defaults);
   assert.deepEqual(parseHash(''), defaults);
   assert.deepEqual(parseHash('#sort=bogus&dir=up&spend=abc'), defaults);
+});
+test('top: garbage gives null, valid round-trips, null is omitted', () => {
+  for (const bad of ['', 'abc', '0', '-3', '2.5', 'NaN']) assert.equal(parseHash('#top=' + bad).top, null);
+  assert.equal(parseHash('#top=5').top, 5);
+  assert.equal(toHash({ ...defaults, top: 20 }), 'top=20');
+  assert.equal(toHash({ ...defaults, top: null }), '');
+  assert.deepEqual(parseHash(toHash({ ...defaults, top: 20 })), { ...defaults, top: 20 });
+});
+test('limitRows keeps the first N, null means all, no mutation', () => {
+  assert.deepEqual(ids(limitRows(rows, 2)), ['a', 'b']);
+  assert.deepEqual(ids(limitRows(rows, null)), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(ids(limitRows(rows, 10)), ['a', 'b', 'c', 'd']);
+  assert.equal(rows.length, 4);
 });
 test('toHash omits defaults', () => {
   assert.equal(toHash(defaults), '');

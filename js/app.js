@@ -1,5 +1,5 @@
 import { computeOffer } from './calc.js';
-import { filterRows, sortRows, parseHash, toHash, loadSettings, saveSettings } from './view.js';
+import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings } from './view.js';
 
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
@@ -60,12 +60,14 @@ function rowHtml({ card, calc }) {
 
 function render() {
   state = parseHash(location.hash);
-  const { filters, sort, dir } = state;
+  const { filters, sort, dir, top } = state;
   const all = cards.map((card) => ({ card, calc: computeOffer(card, settings.cpp, settings) }));
-  const rows = sortRows(filterRows(all, filters), sort, dir);
+  const matched = sortRows(filterRows(all, filters), sort, dir);
+  const rows = limitRows(matched, top);
 
   $('f-spend').value = filters.maxSpend ?? '';
   $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
+  $('f-top').value = top == null ? '' : String(top);
   $('f-anniv').checked = settings.includeAnniversary;
   for (const [id, key] of [['f-program', 'programs'], ['f-bank', 'banks'], ['f-network', 'networks']]) {
     const el = $(id);
@@ -80,7 +82,9 @@ function render() {
     else th.removeAttribute('aria-sort');
     b.textContent = b.dataset.label + (active ? (dir === 'asc' ? ' \u25B2' : ' \u25BC') : '');
   }
-  $('count').textContent = `${rows.length} of ${cards.length} cards`;
+  $('count').textContent = top == null
+    ? `${rows.length} of ${cards.length} cards`
+    : `Showing ${rows.length} of ${matched.length} matching cards (${cards.length} total)`;
   $('rows').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<tr><td colspan="9" class="empty">No cards match these filters.</td></tr>';
 }
 
@@ -127,7 +131,7 @@ function syncValuationInputs() {
 }
 
 function bind() {
-  const onFilter = () => setState({ ...state, filters: readFilters() });
+  const onFilter = () => setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
   $('filters').addEventListener('input', onFilter);
   $('f-anniv').addEventListener('change', (e) => {
     settings.includeAnniversary = e.target.checked;
@@ -136,7 +140,7 @@ function bind() {
   });
   $('reset').addEventListener('click', (e) => {
     e.preventDefault();
-    setState({ filters: parseHash('').filters, sort: 'net', dir: 'desc' });
+    setState({ filters: parseHash('').filters, sort: 'net', dir: 'desc', top: null });
   });
   for (const b of document.querySelectorAll('th button')) {
     b.dataset.label = b.textContent;
@@ -146,7 +150,17 @@ function bind() {
       setState({ ...state, sort: key, dir });
     });
   }
-  $('open-val').addEventListener('click', () => $('val-dialog').showModal());
+  const dlg = $('val-dialog');
+  let downOnBackdrop = false;
+  const onBackdrop = (e) => e.target === dlg;
+  $('open-val').addEventListener('click', () => dlg.showModal());
+  dlg.addEventListener('mousedown', (e) => { downOnBackdrop = onBackdrop(e); });
+  dlg.addEventListener('click', (e) => {
+    if (!downOnBackdrop || !onBackdrop(e)) return;
+    const r = dlg.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!inside) dlg.close();
+  });
   $('val-rows').addEventListener('input', (e) => {
     const id = e.target.dataset.program;
     const v = e.target.value === '' ? NaN : Number(e.target.value);
