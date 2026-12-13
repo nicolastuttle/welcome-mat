@@ -4,7 +4,7 @@ import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveS
 
 const row = (id, program, bank, network, annualFee, totalSpend, months, netValue, pct) => ({
   card: { id, program, bank, network, annualFee },
-  calc: { totalSpend, months, netValue, pct, fees: annualFee },
+  calc: { totalSpend, months, netValue, pct, fees: annualFee, parts: [{ points: 0, spend: totalSpend, months }] },
 });
 const rows = [
   row('a', 'aeroplan', 'TD', 'visa', 139, 5000, 4, 900, 18),
@@ -13,12 +13,12 @@ const rows = [
   row('d', 'amex-mr', 'Amex', 'amex', 250, 3000, 3, 500, 16),
 ];
 const ids = (rs) => rs.map((r) => r.card.id);
-const noFilters = { maxSpend: null, maxMonths: null, type: null, programs: [], banks: [], networks: [] };
+const noFilters = { oneOff: null, monthly: null, maxMonths: null, type: null, programs: [], banks: [], networks: [] };
 const f = (o) => ({ ...noFilters, ...o });
 
 test('filters individually', () => {
   assert.deepEqual(ids(filterRows(rows, noFilters)), ['a', 'b', 'c', 'd']);
-  assert.deepEqual(ids(filterRows(rows, f({ maxSpend: 5000 }))), ['a', 'b', 'd']);
+  assert.deepEqual(ids(filterRows(rows, f({ oneOff: 5000 }))), ['a', 'b', 'd']);
   assert.deepEqual(ids(filterRows(rows, f({ maxMonths: 3 }))), ['b', 'd']);
   assert.deepEqual(ids(filterRows(rows, f({ programs: ['aeroplan'] }))), ['a', 'c']);
   assert.deepEqual(ids(filterRows(rows, f({ banks: ['Amex', 'TD'] }))), ['a', 'd']);
@@ -26,7 +26,7 @@ test('filters individually', () => {
 });
 
 test('filters combined', () => {
-  assert.deepEqual(ids(filterRows(rows, f({ maxSpend: 5000, programs: ['aeroplan'], networks: ['visa'] }))), ['a']);
+  assert.deepEqual(ids(filterRows(rows, f({ oneOff: 5000, programs: ['aeroplan'], networks: ['visa'] }))), ['a']);
   assert.deepEqual(ids(filterRows(rows, f({ maxMonths: 3, banks: ['TD'] }))), []);
 });
 
@@ -63,7 +63,7 @@ test('sort net desc, spend and fee, without mutating', () => {
 const defaults = { filters: noFilters, sort: 'net', dir: 'desc', top: null };
 test('hash round trip', () => {
   const s = {
-    filters: { maxSpend: 5000, maxMonths: 6, type: 'business', programs: ['aeroplan', 'scene-plus'], banks: ['TD'], networks: ['visa', 'amex'] },
+    filters: { oneOff: 5000, monthly: 1500, maxMonths: 6, type: 'business', programs: ['aeroplan', 'scene-plus'], banks: ['TD'], networks: ['visa', 'amex'] },
     sort: 'pct',
     dir: 'asc',
     top: 10,
@@ -137,4 +137,14 @@ test('fee sort uses the fees counted in the calculation', () => {
   const a = { card: { id: 'a', annualFee: 100 }, calc: { fees: 200 } };
   const b = { card: { id: 'b', annualFee: 150 }, calc: { fees: 150 } };
   assert.deepEqual(sortRows([b, a], 'fee', 'desc').map((r) => r.card.id), ['a', 'b']);
+});
+
+test('filterRows applies the monthly budget to counted tiers', () => {
+  assert.deepEqual(ids(filterRows(rows, f({ monthly: 1000 }))), ['b', 'd']);
+});
+test('old spend bookmarks keep their meaning; bad monthly is ignored', () => {
+  assert.equal(parseHash('#spend=5000').filters.oneOff, 5000);
+  assert.equal(parseHash('#monthly=abc').filters.monthly, null);
+  assert.equal(parseHash('#monthly=-5').filters.monthly, null);
+  assert.equal(toHash({ ...defaults, filters: f({ monthly: 1500 }) }), 'monthly=1500');
 });

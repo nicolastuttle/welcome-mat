@@ -9,7 +9,7 @@ const LIST_FILTERS = [
   ['network', 'networks', 'network'],
 ];
 
-import { MONTHS_TOLERANCE } from './calc.js';
+import { MONTHS_TOLERANCE, spendFits } from './calc.js';
 
 export { MONTHS_TOLERANCE };
 
@@ -17,7 +17,7 @@ const inList = (list, v) => list.length === 0 || list.includes(v);
 
 export function filterRows(rows, f) {
   return rows.filter(({ card, calc }) =>
-    (f.maxSpend == null || calc.totalSpend <= f.maxSpend) &&
+    spendFits(calc.parts, f) &&
     (f.maxMonths == null || calc.months <= f.maxMonths + MONTHS_TOLERANCE) &&
     inList(f.programs, card.program) &&
     inList(f.banks, card.bank) &&
@@ -59,7 +59,8 @@ const positive = (s) => {
 export function parseHash(hash) {
   const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''));
   const filters = {
-    maxSpend: positive(p.get('spend')),
+    oneOff: positive(p.get('spend')),
+    monthly: positive(p.get('monthly')),
     maxMonths: positive(p.get('months')),
     type: CARD_TYPES.includes(p.get('type')) ? p.get('type') : null,
   };
@@ -74,7 +75,8 @@ export function parseHash(hash) {
 
 export function toHash({ filters, sort, dir, top = null }) {
   const p = new URLSearchParams();
-  if (filters.maxSpend != null) p.set('spend', String(filters.maxSpend));
+  if (filters.oneOff != null) p.set('spend', String(filters.oneOff));
+  if (filters.monthly != null) p.set('monthly', String(filters.monthly));
   if (filters.maxMonths != null) p.set('months', String(filters.maxMonths));
   if (filters.type != null) p.set('type', filters.type);
   for (const [param, name] of LIST_FILTERS) {

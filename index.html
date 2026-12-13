@@ -13,8 +13,11 @@
 </header>
 <main>
   <form id="filters" class="filters" onsubmit="return false">
-    <label>Max spend ($)
+    <label>One-off spend ($)
       <input type="number" id="f-spend" min="0" step="500" inputmode="numeric">
+    </label>
+    <label>Monthly spend ($)
+      <input type="number" id="f-monthly" min="0" step="100" inputmode="numeric">
     </label>
     <label>Max months
       <select id="f-months">

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { totalSpend, computeOffer } from '../js/calc.js';
+import { totalSpend, computeOffer, spendFits, fittingTiers } from '../js/calc.js';
 
 const cpp = { aeroplan: 2.1 };
 
@@ -133,7 +133,7 @@ const bmo = (over = {}) => ({
 const on = { includeAnniversary: true };
 
 test('max spend counts only the tiers that fit, and drops the second-year fee', () => {
-  const r = computeOffer(bmo(), cpp, { ...on, maxSpend: 12000 });
+  const r = computeOffer(bmo(), cpp, { ...on, oneOff: 12000 });
   assert.equal(r.points, 20000);
   assert.equal(r.totalSpend, 10000);
   assert.equal(r.months, 6);
@@ -149,7 +149,7 @@ test('max months counts only the tiers that fit, within tolerance', () => {
 });
 
 test('only the first-purchase tier fits: card kept on it alone', () => {
-  const r = computeOffer(td(), cpp, { ...on, maxSpend: 2000 });
+  const r = computeOffer(td(), cpp, { ...on, oneOff: 2000 });
   assert.equal(r.points, 10000);
   assert.equal(r.totalSpend, 0);
   assert.equal(r.fees, 0);
@@ -165,7 +165,7 @@ test('zero-spend anniversary tier after a skipped tier still counts, with its fe
       { points: 15000, spend: 0, months: 0, anniversary: true },
     ],
   });
-  const r = computeOffer(avion, cpp, { ...on, maxSpend: 3000 });
+  const r = computeOffer(avion, cpp, { ...on, oneOff: 3000 });
   assert.equal(r.points, 50000);
   assert.equal(r.parts.length, 2);
   assert.equal(r.fees, 798);
@@ -173,7 +173,7 @@ test('zero-spend anniversary tier after a skipped tier still counts, with its fe
 });
 
 test('no tier fits: whole offer counted, so the filter rejects it', () => {
-  const r = computeOffer(bmo(), cpp, { ...on, maxSpend: 2000 });
+  const r = computeOffer(bmo(), cpp, { ...on, oneOff: 2000 });
   assert.equal(r.totalSpend, 20000);
   assert.equal(r.parts.length, 3);
 });
@@ -185,13 +185,44 @@ test('non-cumulative tiers add toward max spend; zero-spend late tiers respect m
       { points: 25000, spend: 2500, months: 13, anniversary: true },
     ],
   });
-  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 9000 }).points, 60000);
-  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 3000 }).points, 25000);
-  assert.equal(computeOffer(card, cpp, { ...on, maxSpend: 10000 }).points, 85000);
+  assert.equal(computeOffer(card, cpp, { ...on, oneOff: 9000 }).points, 60000);
+  assert.equal(computeOffer(card, cpp, { ...on, oneOff: 3000 }).points, 25000);
+  assert.equal(computeOffer(card, cpp, { ...on, oneOff: 10000 }).points, 85000);
   const plat = bmo({ offer: [{ points: 100000, spend: 10000, months: 3 }, { points: 50000, spend: 0, months: 17, anniversary: true }] });
   assert.equal(computeOffer(plat, cpp, { ...on, maxMonths: 6 }).points, 100000);
 });
 
 test('no limits leave the offer unchanged', () => {
-  assert.deepEqual(computeOffer(td(), cpp, on), computeOffer(td(), cpp, { ...on, maxSpend: null, maxMonths: null }));
+  assert.deepEqual(computeOffer(td(), cpp, on), computeOffer(td(), cpp, { ...on, oneOff: null, maxMonths: null }));
+});
+
+const t = (spend, months, extra = {}) => ({ points: 1000, spend, months, ...extra });
+test('spendFits: no limits always fits', () => {
+  assert.equal(spendFits([t(50000, 3)], {}), true);
+});
+test('spendFits: one-off alone is a total cap (old Max spend)', () => {
+  assert.equal(spendFits([t(3000, 3), t(9000, 12)], { oneOff: 12000 }), true);
+  assert.equal(spendFits([t(3000, 3), t(9000, 12)], { oneOff: 11999 }), false);
+});
+test('spendFits: monthly alone checks each deadline', () => {
+  assert.equal(spendFits([t(7500, 6)], { monthly: 1500 }), true);
+  assert.equal(spendFits([t(7500, 3)], { monthly: 1500 }), false);
+  assert.equal(spendFits([t(4500, 3), t(9000, 12)], { monthly: 1500 }), true);
+});
+test('spendFits: one-off and monthly add up', () => {
+  assert.equal(spendFits([t(10500, 3)], { oneOff: 6000, monthly: 1500 }), true);
+  assert.equal(spendFits([t(10501, 3)], { oneOff: 6000, monthly: 1500 }), false);
+});
+test('spendFits: cumulative tiers count once', () => {
+  assert.equal(spendFits([t(3000, 3), t(7500, 6, { cumulative: true })], { monthly: 1250 }), true);
+});
+test('spendFits: in-month tier uses one month plus leftover one-off', () => {
+  const inM = t(3500, 13, { inMonth: true, anniversary: true });
+  assert.equal(spendFits([t(10500, 3), inM], { oneOff: 6000, monthly: 1500 }), false);
+  assert.equal(spendFits([t(4500, 3), inM], { oneOff: 6000, monthly: 1500 }), true);
+  assert.equal(spendFits([inM], { oneOff: 2000 }), false);
+});
+test('fittingTiers: one-off below the first tier keeps the month-13 tier', () => {
+  const parts = [t(7500, 6), t(1000, 13, { inMonth: true, anniversary: true })];
+  assert.deepEqual(fittingTiers(parts, { oneOff: 2000 }), [parts[1]]);
 });

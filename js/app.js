@@ -82,7 +82,8 @@ function render() {
   const matched = sortRows(filterRows(all, filters), sort, dir);
   const rows = limitRows(matched, top);
 
-  $('f-spend').value = filters.maxSpend ?? '';
+  $('f-spend').value = filters.oneOff ?? '';
+  $('f-monthly').value = filters.monthly ?? '';
   $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
   $('f-type').value = filters.type ?? '';
   $('f-sort').value = sort;
@@ -139,9 +140,11 @@ function setState(next) {
 function readFilters() {
   const checked = (id) => [...$(id).querySelectorAll('input:checked')].map((b) => b.value);
   const spend = Number($('f-spend').value);
+  const monthly = Number($('f-monthly').value);
   const months = Number($('f-months').value);
   return {
-    maxSpend: spend > 0 ? spend : null,
+    oneOff: spend > 0 ? spend : null,
+    monthly: monthly > 0 ? monthly : null,
     maxMonths: months > 0 ? months : null,
     type: $('f-type').value || null,
     programs: checked('f-program'),

@@ -30,7 +30,8 @@ Click **Min spend**, **Fees**, **Value**, **Net** or **Return %** to sort by tha
 
 ## Filters
 
-- **Max spend ($)**: hide cards that need more spending than you plan to put on them.
+- **One-off spend ($)**: spending you can put on a card beyond your regular spending, such as an upcoming large purchase. Used alone, it is the most you are willing to spend.
+- **Monthly spend ($)**: what you usually put on a card each month. A part of an offer counts if the spend due by its deadline fits within your one-off spend plus your monthly spend over that many months. For spend required in a single month (such as month 13), only that month's spending and any one-off spend not already needed count.
 - **Max months**: hide cards whose spend window is longer than this. Offers a few days over still count (a 110-day offer passes "3").
 - **Card type**: show only personal or only business cards.
 - **Show**: limit the list to the top 5, 10 or 20.
