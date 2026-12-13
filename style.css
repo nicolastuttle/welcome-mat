@@ -59,3 +59,37 @@ dialog h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .val-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .val-row input { width: 6em; }
 .dialog-actions { display: flex; justify-content: space-between; margin-top: 16px; }
+.narrow-only { display: none !important; }
+
+/* Narrow screens: each card becomes a stacked block instead of a 900px-wide table row. */
+@media (max-width: 700px) {
+  body { padding: 0 10px 24px; }
+  .narrow-only { display: flex !important; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: end; }
+  .filters input[type="number"], .filters select, .multi summary { width: 100%; }
+  /* Full-width controls: align every value to the left, at the same inset. */
+  .filters input[type="number"], .filters select { text-align: left; text-align-last: left; padding-left: 10px; padding-right: 10px; }
+  .filters label.check, #open-val { grid-column: 1 / -1; }
+  #reset { grid-column: 1 / -1; justify-self: start; }
+  .multi .options { max-width: calc(100vw - 20px); }
+  .table-wrap { overflow: visible; max-height: none; }
+  table { min-width: 0; background: none; }
+  thead { display: none; }
+  tbody, tr { display: block; }
+  tr {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px;
+    grid-template-areas: "card card card net" "prog prog prog pct" "offer offer offer offer" "spend window fee value";
+    margin-bottom: 10px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 4px;
+  }
+  tbody tr:hover { background: #fff; }
+  td { display: block; padding: 0; border: 0; min-width: 0 !important; max-width: none !important; }
+  .c-card { grid-area: card; }
+  .c-program { grid-area: prog; color: var(--muted); font-size: 13px; }
+  .c-offer { grid-area: offer; padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .c-spend { grid-area: spend; } .c-window { grid-area: window; } .c-fee { grid-area: fee; } .c-value { grid-area: value; }
+  .c-net { grid-area: net; font-size: 1.15rem; font-weight: 600; }
+  .c-pct { grid-area: pct; }
+  .c-spend, .c-window, .c-fee, .c-value { text-align: left; }
+  td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+  td.empty { grid-column: 1 / -1; }
+}

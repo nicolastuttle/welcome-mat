@@ -66,10 +66,13 @@ function feeBreakdown(card, calc) {
 function rowHtml({ card, calc }) {
   const fee = `${money.format(calc.fees)}${feeBreakdown(card, calc)}`;
   const programName = valuations.programs[card.program]?.name ?? card.program;
-  return `<tr><td>${cardCell(card)}</td><td>${esc(programName)}</td><td>${offerCell(card, calc)}</td>` +
-    `<td class="num">${money.format(calc.totalSpend)}</td><td class="num">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +
-    `<td class="num">${fee}</td><td class="num">${money.format(calc.rewardValue)}</td>` +
-    `<td class="num${sign(calc.netValue)}">${money.format(calc.netValue)}</td><td class="num${sign(calc.pct)}">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
+  // data-label names each figure when narrow screens stack the row instead of showing the header.
+  return `<tr><td class="c-card">${cardCell(card)}</td><td class="c-program">${esc(programName)}</td><td class="c-offer">${offerCell(card, calc)}</td>` +
+    `<td class="num c-spend" data-label="Min spend">${money.format(calc.totalSpend)}</td>` +
+    `<td class="num c-window" data-label="Months">${calc.months === 0 ? '—' : esc(fmtMonths(calc.months).replace(/ mo$/, ''))}</td>` +
+    `<td class="num c-fee" data-label="Fees">${fee}</td><td class="num c-value" data-label="Value">${money.format(calc.rewardValue)}</td>` +
+    `<td class="num c-net${sign(calc.netValue)}" data-label="Net">${money.format(calc.netValue)}</td>` +
+    `<td class="num c-pct${sign(calc.pct)}" data-label="Return">${calc.pct == null ? '—' : `${calc.pct.toFixed(1)}%`}</td></tr>`;
 }
 
 function render() {
@@ -82,6 +85,7 @@ function render() {
   $('f-spend').value = filters.maxSpend ?? '';
   $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
   $('f-type').value = filters.type ?? '';
+  $('f-sort').value = sort;
   $('f-top').value = top == null ? '' : String(top);
   $('f-anniv').checked = settings.includeAnniversary;
   $('f-fee2').checked = settings.includeSecondYearFee;
@@ -114,6 +118,14 @@ function fitPerks() {
     if (btn.getAttribute('aria-expanded') === 'true') continue;
     btn.hidden = text.scrollHeight <= text.clientHeight;
   }
+}
+
+// A menu opened near the right edge would run off the screen: shift its panel left to fit.
+function keepOnScreen(panel) {
+  panel.style.left = '';
+  const margin = 8;
+  const over = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - margin);
+  if (over > 0) panel.style.left = `${-over}px`;
 }
 
 function setState(next) {
@@ -161,7 +173,7 @@ function syncValuationInputs() {
 }
 
 function bind() {
-  const onFilter = (e) => !['f-anniv', 'f-fee2'].includes(e.target.id) && setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
+  const onFilter = (e) => !['f-anniv', 'f-fee2', 'f-sort'].includes(e.target.id) && setState({ ...state, filters: readFilters(), top: Number($('f-top').value) || null });
   $('filters').addEventListener('input', onFilter);
   $('f-anniv').addEventListener('change', (e) => {
     settings.includeAnniversary = e.target.checked;
@@ -172,6 +184,11 @@ function bind() {
     settings.includeSecondYearFee = e.target.checked;
     persist();
     render();
+  });
+  // Narrow screens hide the header, so sorting moves to a menu: amounts to spend or pay sort lowest first.
+  $('f-sort').addEventListener('change', (e) => {
+    const key = e.target.value;
+    setState({ ...state, sort: key, dir: ['spend', 'fee'].includes(key) ? 'asc' : 'desc' });
   });
   $('reset').addEventListener('click', (e) => {
     e.preventDefault();
@@ -227,7 +244,9 @@ function bind() {
   const menus = [...document.querySelectorAll('details.multi')];
   for (const d of menus) {
     d.addEventListener('toggle', () => {
-      if (d.open) for (const o of menus) if (o !== d) o.open = false;
+      if (!d.open) return;
+      for (const o of menus) if (o !== d) o.open = false;
+      keepOnScreen(d.querySelector('.options'));
     });
   }
   document.addEventListener('click', (e) => {
