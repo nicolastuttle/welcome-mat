@@ -1,6 +1,9 @@
 // Offers within this many months of the filter still match (110-day offers pass "3 months").
 export const MONTHS_TOLERANCE = 0.7;
 
+// Windows given in days are stored as days / DAYS_PER_MONTH to two decimals (110 days is 3.62).
+export const DAYS_PER_MONTH = 30.4;
+
 export function totalSpend(parts) {
   let total = 0;
   for (const p of parts) {
@@ -24,7 +27,6 @@ export function fittingTiers(parts, { maxSpend = null, maxMonths = null } = {}) 
 
 export function computeOffer(card, cppByProgram, { includeAnniversary, includeSecondYearFee = true, maxSpend = null, maxMonths = null }) {
   const active = card.offer.filter((p) => !p.conditional);
-  const hasAnniversary = active.some((p) => p.anniversary);
   const eligible = active.filter((p) => includeAnniversary || !p.anniversary);
   // No fitting tier: count the whole offer, which the filters then reject.
   const parts = fittingTiers(eligible, { maxSpend, maxMonths }) ?? eligible;
@@ -41,5 +43,5 @@ export function computeOffer(card, cppByProgram, { includeAnniversary, includeSe
   const months = Math.max(0, ...parts.map((p) => p.months));
   const pct = spend > 0 ? (netValue / spend) * 100 : null;
 
-  return { points, rewardValue, fees, netValue, totalSpend: spend, months, pct, hasAnniversary, anniversaryCounted, parts };
+  return { points, rewardValue, fees, netValue, totalSpend: spend, months, pct, anniversaryCounted, parts };
 }

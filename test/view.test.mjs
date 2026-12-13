@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings } from '../js/view.js';
+import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings, FIXED_PROGRAMS } from '../js/view.js';
 
 const row = (id, program, bank, network, annualFee, totalSpend, months, netValue, pct) => ({
   card: { id, program, bank, network, annualFee },
@@ -13,7 +13,7 @@ const rows = [
   row('d', 'amex-mr', 'Amex', 'amex', 250, 3000, 3, 500, 16),
 ];
 const ids = (rs) => rs.map((r) => r.card.id);
-const noFilters = { maxSpend: null, maxMonths: null, programs: [], banks: [], networks: [] };
+const noFilters = { maxSpend: null, maxMonths: null, type: null, programs: [], banks: [], networks: [] };
 const f = (o) => ({ ...noFilters, ...o });
 
 test('filters individually', () => {
@@ -30,11 +30,27 @@ test('filters combined', () => {
   assert.deepEqual(ids(filterRows(rows, f({ maxMonths: 3, banks: ['TD'] }))), []);
 });
 
-test('sort pct desc puts null last', () => {
+test('sort pct desc: a no-spend offer with a positive net sorts as 0, above negative returns', () => {
   assert.deepEqual(ids(sortRows(rows, 'pct', 'desc')), ['b', 'a', 'd', 'c']);
+  const neg = row('n', 'p', 'b', 'v', 0, 1000, 3, -100, -10);
+  const free = row('f', 'p', 'b', 'v', 0, 0, 0, 200, null);
+  const none = row('z', 'p', 'b', 'v', 0, 0, 0, 0, null);
+  assert.deepEqual(ids(sortRows([none, neg, free, rows[1]], 'pct', 'desc')), ['b', 'f', 'n', 'z']);
+  assert.deepEqual(ids(sortRows([none, neg, free, rows[1]], 'pct', 'asc')), ['n', 'f', 'b', 'z']);
 });
-test('sort pct asc keeps null last', () => {
-  assert.deepEqual(ids(sortRows(rows, 'pct', 'asc')), ['d', 'a', 'b', 'c']);
+test('sort value uses the reward value', () => {
+  const v = (id, rewardValue) => ({ card: { id }, calc: { rewardValue } });
+  assert.deepEqual(ids(sortRows([v('a', 500), v('b', 900), v('c', 100)], 'value', 'desc')), ['b', 'a', 'c']);
+  assert.equal(parseHash('#sort=value').sort, 'value');
+});
+test('card type filter', () => {
+  const p = { ...rows[0], card: { ...rows[0].card, id: 'p', business: false } };
+  const b = { ...rows[0], card: { ...rows[0].card, id: 'b', business: true } };
+  const u = { ...rows[0], card: { ...rows[0].card, id: 'u' } };
+  assert.deepEqual(ids(filterRows([p, b, u], f({ type: 'business' }))), ['b']);
+  assert.deepEqual(ids(filterRows([p, b, u], f({ type: 'personal' }))), ['p', 'u']);
+  assert.deepEqual(ids(filterRows([p, b, u], f({}))), ['p', 'b', 'u']);
+  assert.equal(parseHash('#type=other').filters.type, null);
 });
 test('sort net desc, spend and fee, without mutating', () => {
   const copy = [...rows];
@@ -47,7 +63,7 @@ test('sort net desc, spend and fee, without mutating', () => {
 const defaults = { filters: noFilters, sort: 'net', dir: 'desc', top: null };
 test('hash round trip', () => {
   const s = {
-    filters: { maxSpend: 5000, maxMonths: 6, programs: ['aeroplan', 'scene-plus'], banks: ['TD'], networks: ['visa', 'amex'] },
+    filters: { maxSpend: 5000, maxMonths: 6, type: 'business', programs: ['aeroplan', 'scene-plus'], banks: ['TD'], networks: ['visa', 'amex'] },
     sort: 'pct',
     dir: 'asc',
     top: 10,
@@ -104,9 +120,15 @@ test('only overrides are stored, so new defaults show through', () => {
   assert.deepEqual(loaded.cpp, { aeroplan: 2.5, 'scene-plus': 1.2 });
 });
 
+test('cash back value cannot be overridden', () => {
+  assert.ok(FIXED_PROGRAMS.includes('cash'));
+  const st = fakeStorage({ 'welcome-mat:settings': JSON.stringify({ cpp: { cash: 0.5, aeroplan: 2.5 } }) });
+  assert.deepEqual(loadSettings(st, { cash: 1, aeroplan: 2 }).cpp, { cash: 1, aeroplan: 2.5 });
+});
+
 test('maxMonths tolerates about 20 days but not a whole extra month', () => {
   const m = (months) => [row('x', 'p', 'b', 'n', 0, 1000, months, 0, 0)];
-  assert.equal(filterRows(m(3.6), f({ maxMonths: 3 })).length, 1);
+  assert.equal(filterRows(m(3.62), f({ maxMonths: 3 })).length, 1);
   assert.equal(filterRows(m(13), f({ maxMonths: 12 })).length, 0);
   assert.equal(filterRows(m(6), f({ maxMonths: 6 })).length, 1);
 });

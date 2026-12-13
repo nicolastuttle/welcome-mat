@@ -35,7 +35,6 @@ test('toggle on includes anniversary parts and the second-year fee', () => {
   assert.equal(r.netValue, 911);
   assert.equal(r.totalSpend, 12000);
   assert.equal(r.months, 12);
-  assert.equal(r.hasAnniversary, true);
   assert.ok(Math.abs(r.pct - 7.5917) < 0.001);
 });
 
@@ -95,7 +94,7 @@ test('conditional parts are excluded from points, spend and months', () => {
   assert.equal(r.months, 3);
 });
 
-test('conditional-only anniversary part does not set hasAnniversary or add a fee', () => {
+test('conditional-only anniversary part does not add a fee', () => {
   const card = td({
     offer: [
       { points: 20000, spend: 3000, months: 3 },
@@ -103,14 +102,10 @@ test('conditional-only anniversary part does not set hasAnniversary or add a fee
     ],
   });
   const r = computeOffer(card, cpp, { includeAnniversary: true });
-  assert.equal(r.hasAnniversary, false);
+  assert.equal(r.anniversaryCounted, false);
   assert.equal(r.fees, 0);
 });
 
-test('no anniversary parts: hasAnniversary false', () => {
-  const card = td({ offer: [{ points: 20000, spend: 3000, months: 3 }] });
-  assert.equal(computeOffer(card, cpp, { includeAnniversary: true }).hasAnniversary, false);
-});
 
 test('first year not free with anniversary part and toggle on: two annual fees', () => {
   const r = computeOffer(td({ firstYearFree: false }), cpp, { includeAnniversary: true });

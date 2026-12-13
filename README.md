@@ -20,7 +20,7 @@ Each row is one card. By default the best net value is at the top.
 | Net | Value minus fees. This is what you gain. |
 | Return % | Net divided by minimum spend: how much each dollar of required spending earns you. |
 
-Click **Min spend**, **Fees**, **Net** or **Return %** to sort by that column. Click again to reverse the order.
+Click **Min spend**, **Fees**, **Value**, **Net** or **Return %** to sort by that column. Click again to reverse the order. An offer that needs no spending has no return %; when its net is positive it sorts above offers with a negative return.
 
 ### Parts of an offer
 
@@ -32,6 +32,7 @@ Click **Min spend**, **Fees**, **Net** or **Return %** to sort by that column. C
 
 - **Max spend ($)**: hide cards that need more spending than you plan to put on them.
 - **Max months**: hide cards whose spend window is longer than this. Offers a few days over still count (a 110-day offer passes "3").
+- **Card type**: show only personal or only business cards.
 - **Show**: limit the list to the top 5, 10 or 20.
 - **Program**, **Bank**, **Network**: show only the ones you pick.
 - **Include anniversary bonuses**: count bonuses paid after the first year, along with the second-year fee.
@@ -44,7 +45,7 @@ Filters and sorting are kept in the page address, so you can bookmark or share a
 
 Points are turned into dollars using a value per point for each program, in cents. The defaults come from Prince of Travel's published valuations; the footer says when they were taken.
 
-If you value a program differently, click **Valuations**, change the numbers and click **Done**. Every card updates. Your values are saved in your browser only. **Reset to defaults** restores the published ones.
+If you value a program differently, click **Valuations**, change the numbers and click **Done**. Cash back is always worth its face value, so it is not listed. Every card updates. Your values are saved in your browser only. **Reset to defaults** restores the published ones.
 
 ## Where the offers come from
 
@@ -65,6 +66,7 @@ Each card:
 | `id` | Unique, kebab-case. |
 | `bank` | One of American Express, CIBC, TD, BMO, RBC, Scotiabank, National Bank. |
 | `name`, `tier` | Card name and tier, such as "Infinite". Do not repeat the network in the tier. |
+| `business` | `true` for a business card, `false` for a personal one. |
 | `network` | Visa, Mastercard or American Express. |
 | `program` | A key in `data/valuations.json` `programs`. |
 | `annualFee` | CAD dollars. |
@@ -84,7 +86,7 @@ Each part of `offer`:
 | --- | --- |
 | `points` | Points in this part. For cash back, dollars x 100 (so $200 is `20000`). |
 | `spend` | CAD dollars of spend needed. 0 if none. |
-| `months` | Spend window in months. 0 if none. For days, use days / 30.4 to one decimal (110 days is 3.6). |
+| `months` | Spend window in months. 0 if none. For days, use days / 30.4 to two decimals (110 days is 3.62). |
 | `cumulative` | The `spend` target includes spend from earlier parts, such as "$7,500 total in 6 months". |
 | `anniversary` | The part needs the card held past 12 months. |
 | `inMonth` | The spend must happen within month `months` itself, such as "$3,500 in month 13", not over the whole period. |
@@ -97,6 +99,6 @@ Each part of `offer`:
 1. To edit, change the fields in place. To add, copy an existing entry and give it a new unique `id`.
 2. Fill in the fields from the bank's official page. Set `unverified` to `true` if you could not confirm a figure.
 3. If the card uses a new program, add it to `data/valuations.json`.
-4. Run `npm test` (Node 22, nothing to install), then commit.
+4. Run `npm test` (Node 22, nothing to install), then commit. The tests also check both data files against the rules above.
 
 To preview locally, serve the folder (for example `python -m http.server`) and open the address it prints; the page does not load from `file://`.

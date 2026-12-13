@@ -1,5 +1,5 @@
-import { computeOffer } from './calc.js';
-import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings } from './view.js';
+import { computeOffer, DAYS_PER_MONTH } from './calc.js';
+import { filterRows, sortRows, limitRows, parseHash, toHash, loadSettings, saveSettings, FIXED_PROGRAMS } from './view.js';
 
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
@@ -13,7 +13,7 @@ let settings;
 let state;
 
 const sign = (n) => (n > 0 ? ' pos' : n < 0 ? ' neg' : '');
-const fmtMonths = (m) => (m === 0 ? '—' : Number.isInteger(m) ? `${m} mo` : `${Math.round(m * 30.5)} days`);
+const fmtMonths = (m) => (m === 0 ? '—' : Number.isInteger(m) ? `${m} mo` : `${Math.round(m * DAYS_PER_MONTH)} days`);
 
 function persist() {
   try { saveSettings(localStorage, settings, defaults); } catch { /* storage unavailable */ }
@@ -48,7 +48,7 @@ function cardCell(card) {
   // Bank and network repeat for Amex-issued cards; show each name once.
   const sub = [...new Set([card.bank, card.network, card.tier].filter(Boolean))].join(' · ');
   // "more" is unhidden by fitPerks() only when the text overflows its two lines.
-  const perks = card.perks ? `<div class="perks"><div class="muted clamp" title="${esc(card.perks)}">${esc(card.perks)}</div>` +
+  const perks = card.perks ? `<div class="perks"><div class="muted clamp">${esc(card.perks)}</div>` +
     `<button type="button" class="toggle more" aria-expanded="false" hidden>more</button></div>` : '';
   const extra = [card.unverified ? 'unverified' : '', card.expires ? `ends ${card.expires}` : ''].filter(Boolean);
   return `<a href="${esc(card.url)}">${esc(card.name)}</a><div class="muted">${esc(sub)}</div>${perks}` +
@@ -81,6 +81,7 @@ function render() {
 
   $('f-spend').value = filters.maxSpend ?? '';
   $('f-months').value = filters.maxMonths == null ? '' : String(filters.maxMonths);
+  $('f-type').value = filters.type ?? '';
   $('f-top').value = top == null ? '' : String(top);
   $('f-anniv').checked = settings.includeAnniversary;
   $('f-fee2').checked = settings.includeSecondYearFee;
@@ -130,6 +131,7 @@ function readFilters() {
   return {
     maxSpend: spend > 0 ? spend : null,
     maxMonths: months > 0 ? months : null,
+    type: $('f-type').value || null,
     programs: checked('f-program'),
     banks: checked('f-bank'),
     networks: checked('f-network'),
@@ -144,7 +146,8 @@ function buildMulti(id, label, options) {
 }
 
 function buildValuations() {
-  $('val-rows').innerHTML = Object.entries(valuations.programs).map(([id, p]) =>
+  const editable = Object.entries(valuations.programs).filter(([id]) => !FIXED_PROGRAMS.includes(id));
+  $('val-rows').innerHTML = editable.map(([id, p]) =>
     `<label class="val-row"><span>${esc(p.name)}</span>` +
     `<input type="number" min="0" step="0.1" data-program="${esc(id)}" placeholder="${p.cpp}"></label>`).join('');
   syncValuationInputs();
@@ -246,10 +249,14 @@ function footer() {
     `<a href="${esc(valuations.sourceUrl)}">${esc(valuations.source)}</a>, ${esc(valuations.asOf)}.`;
 }
 
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
+  return res.json();
+}
+
 async function init() {
-  const [c, v] = await Promise.all([fetch('data/cards.json'), fetch('data/valuations.json')]);
-  cards = await c.json();
-  valuations = await v.json();
+  [cards, valuations] = await Promise.all([getJson('data/cards.json'), getJson('data/valuations.json')]);
   defaults = Object.fromEntries(Object.entries(valuations.programs).map(([id, p]) => [id, p.cpp]));
   settings = loadSettings(localStorage, defaults);
 

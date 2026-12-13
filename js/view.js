@@ -1,5 +1,8 @@
 const SETTINGS_KEY = 'welcome-mat:settings';
-const SORT_KEYS = ['net', 'pct', 'spend', 'fee'];
+const SORT_KEYS = ['net', 'pct', 'spend', 'fee', 'value'];
+const CARD_TYPES = ['personal', 'business'];
+// A dollar of cash back is worth a dollar: not user-editable.
+export const FIXED_PROGRAMS = ['cash'];
 const LIST_FILTERS = [
   ['program', 'programs', 'program'],
   ['bank', 'banks', 'bank'],
@@ -18,14 +21,17 @@ export function filterRows(rows, f) {
     (f.maxMonths == null || calc.months <= f.maxMonths + MONTHS_TOLERANCE) &&
     inList(f.programs, card.program) &&
     inList(f.banks, card.bank) &&
-    inList(f.networks, card.network));
+    inList(f.networks, card.network) &&
+    (f.type == null || (f.type === 'business') === Boolean(card.business)));
 }
 
 const sortValue = {
   net: (r) => r.calc.netValue,
-  pct: (r) => r.calc.pct,
+  // No-spend offers have no return %; a positive one sorts as 0, above negative returns.
+  pct: (r) => r.calc.pct ?? (r.calc.netValue > 0 ? 0 : null),
   spend: (r) => r.calc.totalSpend,
   fee: (r) => r.calc.fees,
+  value: (r) => r.calc.rewardValue,
 };
 
 export function sortRows(rows, key, dir) {
@@ -52,7 +58,11 @@ const positive = (s) => {
 
 export function parseHash(hash) {
   const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''));
-  const filters = { maxSpend: positive(p.get('spend')), maxMonths: positive(p.get('months')) };
+  const filters = {
+    maxSpend: positive(p.get('spend')),
+    maxMonths: positive(p.get('months')),
+    type: CARD_TYPES.includes(p.get('type')) ? p.get('type') : null,
+  };
   for (const [param, name] of LIST_FILTERS) {
     filters[name] = (p.get(param) ?? '').split(',').filter(Boolean);
   }
@@ -66,6 +76,7 @@ export function toHash({ filters, sort, dir, top = null }) {
   const p = new URLSearchParams();
   if (filters.maxSpend != null) p.set('spend', String(filters.maxSpend));
   if (filters.maxMonths != null) p.set('months', String(filters.maxMonths));
+  if (filters.type != null) p.set('type', filters.type);
   for (const [param, name] of LIST_FILTERS) {
     if (filters[name].length) p.set(param, filters[name].join(','));
   }
@@ -84,7 +95,7 @@ export function loadSettings(storage, defaults) {
   const storedCpp = stored.cpp && typeof stored.cpp === 'object' ? stored.cpp : {};
   const cpp = {};
   for (const [program, def] of Object.entries(defaults)) {
-    const v = storedCpp[program];
+    const v = FIXED_PROGRAMS.includes(program) ? undefined : storedCpp[program];
     cpp[program] = typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : def;
   }
   const bool = (v) => (typeof v === 'boolean' ? v : true);
